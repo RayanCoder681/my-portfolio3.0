@@ -324,7 +324,7 @@ const Hero = () => {
               transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
               className="absolute -top-4 -right-4 px-3 py-1.5 rounded-full bg-void-600 border border-neural-300/30 font-mono text-xs text-neural-300 shadow-neural"
             >
-              🏆 NeurIPS 2023
+              📖 Self-Study
             </motion.div>
 
             <motion.div
@@ -332,7 +332,7 @@ const Hero = () => {
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
               className="absolute -bottom-4 -left-4 px-3 py-1.5 rounded-full bg-void-600 border border-plasma-500/30 font-mono text-xs text-plasma-400 shadow-plasma"
             >
-              ⚡ 10+ Models Deployed
+              ⚡ All with passion
             </motion.div>
           </motion.div>
         </div>
