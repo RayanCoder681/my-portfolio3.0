@@ -1,4 +1,4 @@
-import type { Project, SkillCategory, Experience, Publication, Stat } from '../types';
+import type { Project, SkillCategory, Experience, Publication, Stat, Certification } from '../types';
 
 export const personalInfo = {
   name: 'Rayan Diatsa',
@@ -668,4 +668,35 @@ L'encodage n'est pas qu'une simple étape technique de formatage. C'est un choix
 `,
     tags: ['Machine Learning', 'Data Preprocessing', 'Categorical Data', 'Python'],
   },
+];
+
+// Les fichiers référencés par `thumbnail` et `document` vivent dans public/certifications/
+// et sont donc adressés par un chemin absolu depuis la racine du site.
+export const certifications: Certification[] = [
+  // {
+  //   id: 'tensorflow-developer',
+  //   title: 'TensorFlow Developer Professional Certificate',
+  //   issuer: 'DeepLearning.AI · Coursera',
+  //   issueDate: '2025-06',
+  //   description:
+  //     'Construction, entraînement et déploiement de modèles TensorFlow pour la vision par ordinateur, le NLP et les séries temporelles.',
+  //   skills: ['TensorFlow', 'Keras', 'Computer Vision', 'NLP'],
+  //   credentialId: 'ABCD1234EFGH',
+  //   credentialUrl: 'https://coursera.org/verify/professional-cert/ABCD1234EFGH',
+  //   thumbnail: '/certifications/tensorflow-developer.png',
+  //   document: { type: 'pdf', url: '/certifications/tensorflow-developer.pdf' },
+  //   featured: true,
+  // },
+  // {
+  //   id: 'aws-cloud-practitioner',
+  //   title: 'AWS Certified Cloud Practitioner',
+  //   issuer: 'Amazon Web Services',
+  //   issueDate: '2025-02',
+  //   expiryDate: '2028-02',
+  //   description:
+  //     'Fondamentaux du cloud AWS : services de calcul, stockage et réseau, sécurité, et modèle de facturation.',
+  //   skills: ['AWS', 'Cloud', 'IAM', 'S3'],
+  //   thumbnail: '/certifications/aws-cloud-practitioner.jpg',
+  //   document: { type: 'image', url: '/certifications/aws-cloud-practitioner.jpg' },
+  // },
 ];

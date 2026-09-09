@@ -1,4 +1,4 @@
-import type { Project, SkillCategory, Experience, Publication, Stat } from '../types';
+import type { Project, SkillCategory, Experience, Publication, Stat, Certification } from '../types';
 
 export const webPersonalInfo = {
     name: 'Rayan Diatsa',
@@ -136,3 +136,5 @@ export const webExperiences: Experience[] = [
 ];
 
 export const webPublications: Publication[] = [];
+
+export const webCertifications: Certification[] = [];

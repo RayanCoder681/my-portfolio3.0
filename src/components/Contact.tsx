@@ -64,7 +64,7 @@ const Contact = () => {
           animate={inView ? 'visible' : 'hidden'}
           className="flex items-center gap-4 mb-6"
         >
-          <motion.span variants={fadeInUp} className="section-tag">06.</motion.span>
+          <motion.span variants={fadeInUp} className="section-tag">07.</motion.span>
           <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-white">
             Contact
           </motion.h2>

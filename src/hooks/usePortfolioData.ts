@@ -13,6 +13,7 @@ export const usePortfolioData = () => {
             skillCategories: webData.webSkillCategories,
             experiences: webData.webExperiences,
             publications: webData.webPublications,
+            certifications: webData.webCertifications,
         };
     }
 
@@ -23,5 +24,6 @@ export const usePortfolioData = () => {
         skillCategories: aiData.skillCategories,
         experiences: aiData.experiences,
         publications: aiData.publications,
+        certifications: aiData.certifications,
     };
 };

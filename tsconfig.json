@@ -17,7 +17,9 @@
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      // @n8n/chat 1.37.2 pointe "types" vers dist/index.d.ts, qui n'existe pas dans le paquet publié.
+      "@n8n/chat": ["./node_modules/@n8n/chat/dist/src/index.d.ts"]
     }
   },
   "include": ["src"],

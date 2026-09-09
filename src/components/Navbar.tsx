@@ -10,7 +10,8 @@ const navItems = [
   { label: '03.projects', href: '/projects' },
   { label: '04.experience', href: '/experience' },
   { label: '05.publications', href: '/publications' },
-  { label: '06.contact', href: '/contact' },
+  { label: '06.certifications', href: '/certifications' },
+  { label: '07.contact', href: '/contact' },
 ];
 
 const Navbar = () => {

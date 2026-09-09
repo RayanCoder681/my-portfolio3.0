@@ -8,6 +8,7 @@ import ScrollProgress from './components/ScrollProgress';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import { TrackProvider } from './context/TrackContext';
+import N8nChatWidget from './components/chat/N8nChatWidget';
 
 function App() {
   return (
@@ -36,6 +37,8 @@ function App() {
               <Route path="/experience" element={<Home />} />
               <Route path="/publications" element={<Home />} />
               <Route path="/publications/:id" element={<Home />} />
+              <Route path="/certifications" element={<Home />} />
+              <Route path="/certifications/:id" element={<Home />} />
               <Route path="/contact" element={<Home />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
@@ -43,6 +46,7 @@ function App() {
 
           <Footer />
         </div>
+        <N8nChatWidget />
         <Analytics />
       </BrowserRouter>
     </TrackProvider>

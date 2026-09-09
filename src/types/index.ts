@@ -57,6 +57,26 @@ export interface Publication {
   tags: string[];
 }
 
+export interface Certification {
+  id: string;
+  title: string;
+  issuer: string;
+  issueDate: string; // ISO 'YYYY-MM' ou 'YYYY-MM-DD'
+  expiryDate?: string;
+  description: string;
+  skills: string[];
+  credentialId?: string;
+  credentialUrl?: string;
+  /** Vignette affichée sur la carte : badge, logo ou screenshot. */
+  thumbnail?: string;
+  /** Document officiel ouvert dans la modale. */
+  document?: {
+    type: 'pdf' | 'image';
+    url: string;
+  };
+  featured?: boolean;
+}
+
 export interface Stat {
   label: string;
   value: string;
