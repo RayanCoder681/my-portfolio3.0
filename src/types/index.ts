@@ -77,6 +77,22 @@ export interface Certification {
   featured?: boolean;
 }
 
+export interface CommunityActivity {
+  id: string;
+  title: string;
+  organization: string;
+  role: string;
+  type: 'event' | 'competition' | 'hackathon' | 'volunteering' | 'club' | 'conference';
+  period: string;
+  location: string;
+  description: string;
+  highlights: string[];
+  image: string;
+  gallery?: string[];
+  link?: string;
+  featured?: boolean;
+}
+
 export interface Stat {
   label: string;
   value: string;

@@ -1,4 +1,4 @@
-import type { Project, SkillCategory, Experience, Publication, Stat, Certification } from '../types';
+import type { Project, SkillCategory, Experience, Publication, Stat, Certification, CommunityActivity } from '../types';
 
 export const webPersonalInfo = {
     name: 'Rayan Diatsa',
@@ -31,7 +31,7 @@ export const webProjects: Project[] = [
         metrics: [],
         technologies: ['React', 'TypeScript', 'TailwindCSS', 'Framer Motion'],
         github: 'https://github.com/RayanCoder681/my-portfolio3.0',
-        image: '/images/portfolio.jpg',
+        image: '/images/portfolio-preview.svg',
         featured: true,
         year: 2026,
     },
@@ -46,7 +46,7 @@ export const webProjects: Project[] = [
         metrics: [],
         technologies: ['React', 'TypeScript', 'PostgreSQL', 'HonoJS'],
         github: 'https://github.com/RayanCoder681',
-        image: '/images/messenger.jpg',
+        image: '/images/messenger-preview.svg',
         featured: true,
         year: 2026,
     },
@@ -61,7 +61,7 @@ export const webProjects: Project[] = [
         metrics: [],
         technologies: ['React', 'TypeScript', 'TailwindCSS', 'Firebase'],
         github: 'https://github.com/RayanCoder681',
-        image: '/images/todo.jpg',
+        image: '/images/todo-preview.svg',
         featured: false,
         year: 2026,
     },
@@ -76,7 +76,7 @@ export const webProjects: Project[] = [
         metrics: [],
         technologies: ['PHP', 'HTML', 'CSS', 'SQL'],
         github: 'https://github.com/RayanCoder681',
-        image: '/images/ecommerce.jpg',
+        image: '/images/ecommerce-preview.svg',
         featured: false,
         year: 2025,
     }
@@ -138,3 +138,6 @@ export const webExperiences: Experience[] = [
 export const webPublications: Publication[] = [];
 
 export const webCertifications: Certification[] = [];
+
+
+export const webCommunityActivities: CommunityActivity[] = [];

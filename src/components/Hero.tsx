@@ -6,12 +6,11 @@ import { staggerContainer, fadeInUp } from '../utils/animations';
 import { useTrack } from '../context/TrackContext';
 
 const roles = [
-  'Machine Learning Student',
-  'Deep Learning Student',
-  'Junior Data Scientist ',
-  'Junior Web Developper',
-  // 'MLOps Architect',
-  'Junior AI Systems Builder',
+  'AI Engineer Student',
+  'Machine Learning Builder',
+  'Web Developer',
+  'From-Scratch Learner',
+  'Curious Problem Solver',
 ];
 
 const aiCodeSnippet = `# Building intelligence, one tensor at a time
@@ -144,7 +143,7 @@ const Hero = () => {
             <motion.div variants={fadeInUp} className="flex items-center gap-3">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-neural-300/20 bg-neural-300/5">
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="font-mono text-xs text-neural-300">Available for opportunities</span>
+                <span className="font-mono text-xs text-neural-300">Ouvert aux opportunités</span>
               </div>
             </motion.div>
 
@@ -192,7 +191,7 @@ const Hero = () => {
                 }}
                 className="btn-neural px-6 py-3 rounded flex items-center gap-2 group"
               >
-                <span>View Projects</span>
+                <span>Explorer mes projets</span>
                 <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
               {/* <a
@@ -209,7 +208,7 @@ const Hero = () => {
                 className="flex items-center gap-2 px-6 py-3 rounded border border-violet-500/40 text-violet-400 font-mono text-sm hover:bg-violet-500/10 transition-all ml-auto lg:ml-0 group"
               >
                 <RefreshCw className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
-                {isWeb ? 'AI Engineer Road' : 'Web Developper Road'}
+                {isWeb ? 'Parcours AI Engineer' : 'Parcours Web Developer'}
               </button>
             </motion.div>
 
@@ -301,7 +300,7 @@ const Hero = () => {
               {/* Bottom bar */}
               <div className="px-6 pb-4 flex items-center justify-between">
                 <div className="flex gap-3">
-                  {['PyTorch', 'TF', 'HuggingFace', 'sklearn'].map((tech) => (
+                  {(isWeb ? ['React', 'TypeScript', 'Tailwind', 'HonoJS'] : ['PyTorch', 'NumPy', 'Pandas', 'Scikit-learn']).map((tech) => (
                     <span
                       key={tech}
                       className="px-2 py-0.5 text-xs font-mono bg-neural-300/10 text-neural-300 rounded border border-neural-300/20"
@@ -341,12 +340,13 @@ const Hero = () => {
       {/* Scroll indicator */}
       <motion.button
         onClick={scrollToAbout}
+        aria-label="Défiler vers la section À propos"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-void-200 hover:text-neural-300 transition-colors"
       >
-        <span className="font-mono text-xs tracking-widest">scroll</span>
+        <span className="font-mono text-xs tracking-widest">découvrir mon histoire</span>
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}

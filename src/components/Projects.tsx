@@ -47,6 +47,8 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
           <img
             src={project.image}
             alt={project.title}
+            loading="lazy"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/placeholder-project.svg'; }}
             className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500"
           />
         ) : (
@@ -220,6 +222,8 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
               <img
                 src={project.image}
                 alt={project.title}
+                loading="lazy"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/placeholder-project.svg'; }}
                 className="absolute inset-0 w-full h-full object-cover opacity-60"
               />
             ) : (
@@ -330,9 +334,9 @@ const Projects = () => {
           animate={inView ? 'visible' : 'hidden'}
           className="flex items-center gap-4 mb-8"
         >
-          <motion.span variants={fadeInUp} className="section-tag">03.</motion.span>
+          <motion.span variants={fadeInUp} className="section-tag">Chapitre 03</motion.span>
           <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-white">
-            Projects
+            Projets
           </motion.h2>
           <motion.div
             variants={fadeInUp}
@@ -359,7 +363,7 @@ const Projects = () => {
                 : 'border-void-300/20 text-void-200 hover:border-void-300/40 hover:text-void-100'
                 }`}
             >
-              {cat === 'all' ? 'All Projects' : categoryConfig[cat]?.label || cat}
+              {cat === 'all' ? 'Tous les projets' : categoryConfig[cat]?.label || cat}
               {cat !== 'all' && (
                 <span className="ml-1.5 text-void-300">
                   ({projects.filter((p) => p.category === cat).length})
@@ -399,7 +403,7 @@ const Projects = () => {
             className="inline-flex items-center gap-2 btn-neural px-6 py-3 rounded group"
           >
             <Github className="w-4 h-4" />
-            <span>View All on GitHub</span>
+            <span>Voir tous mes projets sur GitHub</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
         </motion.div>

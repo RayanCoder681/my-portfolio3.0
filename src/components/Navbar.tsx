@@ -10,8 +10,9 @@ const navItems = [
   { label: '03.projects', href: '/projects' },
   { label: '04.experience', href: '/experience' },
   { label: '05.publications', href: '/publications' },
-  { label: '06.certifications', href: '/certifications' },
-  { label: '07.contact', href: '/contact' },
+  { label: '06.community', href: '/community' },
+  { label: '07.certifications', href: '/certifications' },
+  { label: '08.contact', href: '/contact' },
 ];
 
 const Navbar = () => {
@@ -25,9 +26,7 @@ const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
 
-      const sections = navItems
-        .map((item) => item.href.replace('#', ''))
-        .filter(Boolean);
+      const sections = navItems.map((item) => item.href.replace('/', '')).filter(Boolean);
 
       for (const section of sections.reverse()) {
         const el = document.getElementById(section);
@@ -166,12 +165,7 @@ const Navbar = () => {
         )}
       </AnimatePresence>
 
-      {/* Scroll progress bar */}
-      <motion.div
-        className="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-neural-300 to-plasma-500 z-[60] origin-left"
-        style={{ scaleX: 0 }}
-        id="scroll-progress"
-      />
+
     </>
   );
 };

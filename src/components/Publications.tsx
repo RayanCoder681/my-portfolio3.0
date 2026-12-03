@@ -190,9 +190,9 @@ const Publications = () => {
           animate={inView ? 'visible' : 'hidden'}
           className="flex items-center gap-4 mb-16"
         >
-          <motion.span variants={fadeInUp} className="section-tag">05.</motion.span>
+          <motion.span variants={fadeInUp} className="section-tag">Chapitre 05</motion.span>
           <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-white">
-            Publications
+            Publications & articles
           </motion.h2>
           <motion.div
             variants={fadeInUp}
@@ -208,13 +208,9 @@ const Publications = () => {
           className="flex flex-wrap gap-6 mb-12"
         >
           {[
-            { icon: BookOpen, label: 'Total Papers', value: `${publications.length}` },
-            {
-              icon: Quote,
-              label: 'Total Citations',
-              value: `${publications.reduce((sum, p) => sum + (p.citations || 0), 0)}+`,
-            },
-            { icon: Award, label: 'Top Venues', value: 'NeurIPS, RecSys, MedIA' },
+            { icon: BookOpen, label: 'Articles & publications', value: `${publications.length}` },
+            { icon: Award, label: 'Thèmes clés', value: 'ML · Data · Bonnes pratiques' },
+            { icon: Quote, label: 'Approche', value: 'Apprendre & partager' },
           ].map((stat) => (
             <div key={stat.label} className="flex items-center gap-3 px-4 py-3 neural-card rounded-lg">
               <stat.icon className="w-5 h-5 text-neural-300" />

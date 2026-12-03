@@ -1,4 +1,4 @@
-# 🧠 ML/DS Portfolio — Alex Chen
+# 🧠 Portfolio — Rayan Diatsa
 
 Un portfolio moderne orienté **Machine Learning, Deep Learning & Data Science**, construit avec React + TypeScript + TailwindCSS + DaisyUI + Framer Motion.
 

@@ -101,7 +101,7 @@ const CertificationModal = ({ cert, onClose }: { cert: Certification; onClose: (
       {cert.document && (
         <div className="mb-12">
           <h4 className="font-mono text-[10px] text-neural-300 uppercase tracking-[0.2em] mb-6">
-            Document officiel
+            Aperçu / document
           </h4>
           <div className="rounded-2xl overflow-hidden border border-void-400/20 bg-void-950">
             {cert.document.type === 'pdf' ? (
@@ -145,7 +145,7 @@ const CertificationModal = ({ cert, onClose }: { cert: Certification; onClose: (
           >
             <ExternalLink className="w-5 h-5" />
             <span className="border-b border-transparent group-hover:border-neural-300">
-              Vérifier la certification
+              Vérifier / voir la source
             </span>
           </a>
         )}
@@ -173,7 +173,7 @@ const Certifications = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
   const { certifications } = usePortfolioData();
 
-  if (certifications.length === 0) return null;
+  const hasItems = certifications.length > 0;
 
   const sorted = [...certifications].sort((a, b) => b.issueDate.localeCompare(a.issueDate));
   const selectedCert = id ? certifications.find((c) => c.id === id) : null;
@@ -190,7 +190,7 @@ const Certifications = () => {
           animate={inView ? 'visible' : 'hidden'}
           className="flex items-center gap-4 mb-16"
         >
-          <motion.span variants={fadeInUp} className="section-tag">06.</motion.span>
+          <motion.span variants={fadeInUp} className="section-tag">Chapitre 07</motion.span>
           <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-white">
             Certifications
           </motion.h2>
@@ -200,7 +200,14 @@ const Certifications = () => {
           />
         </motion.div>
 
-        {/* Cards grid */}
+        {!hasItems ? (
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} className="neural-card rounded-xl p-10 text-center max-w-3xl mx-auto">
+            <Award className="w-10 h-10 text-neural-300 mx-auto mb-4" />
+            <h3 className="font-display text-xl text-white mb-2">Certifications en cours de mise à jour</h3>
+            <p className="text-void-200">De nouvelles certifications et attestations seront ajoutées ici bientôt. En attendant, mon parcours et mes projets reflètent déjà mon apprentissage continu.</p>
+          </motion.div>
+        ) : (
+        /* Cards grid */
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -233,33 +240,38 @@ const Certifications = () => {
                     {cert.title}
                   </h3>
                   {cert.featured && (
-                    <BadgeCheck className="w-4 h-4 text-neural-300 shrink-0 mt-1" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono border border-neural-300/30 text-neural-300 bg-neural-300/10 shrink-0">
+                      <BadgeCheck className="w-3 h-3" /> Mise en avant
+                    </span>
                   )}
                 </div>
 
                 <p className="font-mono text-xs text-plasma-400 mb-1">{cert.issuer}</p>
                 <p className="font-mono text-xs text-void-300 mb-4">
-                  {formatDate(cert.issueDate)}
+                  {formatDate(cert.issueDate)}{cert.expiryDate ? ` · Expire ${formatDate(cert.expiryDate)}` : ''}
                 </p>
 
                 <p className="text-void-100 text-sm leading-relaxed mb-4 line-clamp-3">
                   {cert.description}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 mt-auto">
+                <div className="flex flex-wrap gap-1.5 mb-4">
                   {cert.skills.slice(0, 4).map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2 py-0.5 rounded font-mono text-xs bg-void-500/40 text-void-100"
-                    >
+                    <span key={skill} className="px-2 py-0.5 rounded font-mono text-xs bg-void-500/40 text-void-100">
                       {skill}
                     </span>
                   ))}
+                </div>
+
+                <div className="mt-auto pt-4 border-t border-void-400/10 flex items-center justify-between text-xs font-mono">
+                  <span className="text-neural-300 group-hover:underline">Voir les détails</span>
+                  <span className="text-void-300">{cert.credentialUrl ? 'Source vérifiable' : 'Document / aperçu'}</span>
                 </div>
               </div>
             </motion.div>
           ))}
         </motion.div>
+        )}
       </div>
 
       {/* Detail Modal */}

@@ -12,7 +12,7 @@ const typeColors: Record<string, string> = {
   'research': 'text-green-300 border-green-400/30 bg-green-400/10',
 };
 
-const Experience = () => {
+const Mon parcours = () => {
   const [activeExp, setActiveExp] = useState(0);
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
   const { experiences } = usePortfolioData();
@@ -27,9 +27,9 @@ const Experience = () => {
           variants={staggerContainer}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="flex items-center gap-4 mb-16"
+          className="flex items-center gap-4 mb-6"
         >
-          <motion.span variants={fadeInUp} className="section-tag">04.</motion.span>
+          <motion.span variants={fadeInUp} className="section-tag">Chapitre 04</motion.span>
           <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-white">
             Experience
           </motion.h2>
@@ -38,6 +38,10 @@ const Experience = () => {
             className="flex-1 h-px bg-gradient-to-r from-neural-300/30 to-transparent"
           />
         </motion.div>
+
+        <motion.p initial={{opacity:0,y:10}} animate={inView?{opacity:1,y:0}:{}} transition={{delay:0.15}} className="text-void-100 text-lg mb-14 max-w-3xl">
+          Chaque étape de mon parcours est un chapitre : j'apprends, je construis, je teste, puis je partage. Cette timeline raconte comment je progresse, projet après projet.
+        </motion.p>
 
         <div className="grid lg:grid-cols-5 gap-8">
           {/* Timeline sidebar */}
@@ -133,7 +137,7 @@ const Experience = () => {
 
                 {/* Achievements */}
                 <div className="mb-6">
-                  <p className="font-mono text-xs text-neural-400 tracking-widest mb-4">KEY ACHIEVEMENTS</p>
+                  <p className="font-mono text-xs text-neural-400 tracking-widest mb-4">CHAPITRES CLÉS</p>
                   <ul className="flex flex-col gap-3">
                     {current.achievements.map((achievement, i) => (
                       <motion.li
@@ -152,7 +156,7 @@ const Experience = () => {
 
                 {/* Tech stack */}
                 <div>
-                  <p className="font-mono text-xs text-neural-400 tracking-widest mb-3">STACK</p>
+                  <p className="font-mono text-xs text-neural-400 tracking-widest mb-3">OUTILS & COMPÉTENCES</p>
                   <div className="flex flex-wrap gap-2">
                     {current.stack.map((tech) => (
                       <span

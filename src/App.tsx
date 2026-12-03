@@ -23,6 +23,7 @@ function App() {
         {/* Neural grid overlay */}
         <div className="fixed inset-0 neural-grid pointer-events-none z-0" />
 
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-neural-300 focus:text-void-900 focus:rounded font-mono text-sm">Aller au contenu</a>
         {/* App shell */}
         <div className="relative z-10 min-h-screen flex flex-col">
           <Navbar />
@@ -37,6 +38,8 @@ function App() {
               <Route path="/experience" element={<Home />} />
               <Route path="/publications" element={<Home />} />
               <Route path="/publications/:id" element={<Home />} />
+              <Route path="/community" element={<Home />} />
+              <Route path="/community/:id" element={<Home />} />
               <Route path="/certifications" element={<Home />} />
               <Route path="/certifications/:id" element={<Home />} />
               <Route path="/contact" element={<Home />} />

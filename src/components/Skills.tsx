@@ -24,9 +24,9 @@ const Skills = () => {
           animate={inView ? 'visible' : 'hidden'}
           className="flex items-center gap-4 mb-16"
         >
-          <motion.span variants={fadeInUp} className="section-tag">02.</motion.span>
+          <motion.span variants={fadeInUp} className="section-tag">Chapitre 02</motion.span>
           <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-white">
-            Skills & Stack
+            Compétences & outils
           </motion.h2>
           <motion.div
             variants={fadeInUp}

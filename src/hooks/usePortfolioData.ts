@@ -14,6 +14,7 @@ export const usePortfolioData = () => {
             experiences: webData.webExperiences,
             publications: webData.webPublications,
             certifications: webData.webCertifications,
+            communityActivities: webData.webCommunityActivities,
         };
     }
 
@@ -25,5 +26,6 @@ export const usePortfolioData = () => {
         experiences: aiData.experiences,
         publications: aiData.publications,
         certifications: aiData.certifications,
+        communityActivities: aiData.communityActivities,
     };
 };

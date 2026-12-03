@@ -1,25 +1,23 @@
-import type { Project, SkillCategory, Experience, Publication, Stat, Certification } from '../types';
+import type { Project, SkillCategory, Experience, Publication, Stat, Certification, CommunityActivity } from '../types';
 
 export const personalInfo = {
   name: 'Rayan Diatsa',
-  title: 'Web dev et AI engineer Student',
-  tagline: 'Building intelligent systems at the intersection of research and production.',
-  bio: `Passionate ML Engineer with 2+ years turning complex data into intelligent systems. I specialize in deep learning architectures, NLP, and scalable MLOps pipelines. My work spans from crafting novel transformer-based models to deploying production-grade AI at scale.`,
-  location: 'Yaounde, Cameroun',
+  title: 'AI Engineer & Web Developer Student',
+  tagline: 'Construire des systèmes intelligents, du concept au produit, avec curiosité et rigueur.',
+  bio: `Étudiant ingénieur passionné par l'IA et le développement web, je construis mon parcours à la croisée de la recherche, du code "from scratch" et des applications concrètes. J'aime comprendre les modèles en profondeur — des mathématiques à l'implémentation — puis les transformer en expériences utiles et bien conçues.`,
+  location: 'Yaoundé, Cameroun',
   email: 'rayandiatsa@gmail.com',
   available: true,
   github: 'https://github.com/RayanCoder681',
   linkedin: 'https://linkedin.com/in/rayan-diatsa-0a539734a',
-  // twitter: 'https://twitter.com',
   scholar: 'https://scholar.google.com',
-  // huggingface: 'https://huggingface.co',
 };
 
 export const stats: Stat[] = [
-  { label: 'Models deployed', value: '10', suffix: '+', description: 'Production ML models' },
-  { label: 'Research papers', value: '10', suffix: '', description: 'Peer-reviewed publications' },
-  { label: 'Years experience', value: '2', suffix: '+', description: 'In ML/DS' },
-  { label: 'Open source stars', value: '3.2k', suffix: '', description: 'GitHub stars' },
+  { label: 'Projets construits', value: '7', suffix: '+', description: 'ML, web et expériences techniques' },
+  { label: 'Algorithmes from scratch', value: '3', suffix: '', description: 'Régression, KNN, logistique' },
+  { label: 'Années d'apprentissage', value: '2', suffix: '+', description: 'En IA, data et dev' },
+  { label: 'Technologies pratiquées', value: '12', suffix: '+', description: 'Outils, frameworks et langages' },
 ];
 
 export const projects: Project[] = [
@@ -190,7 +188,7 @@ export const projects: Project[] = [
     ],
     technologies: ['Python', 'NumPy', 'Pandas', 'Matplotlib'],
     github: 'https://github.com/RayanCoder681/ML_From_Scratch/tree/main/Regression%20Logistic',
-    image: '/images/logistic_regression.jpg',
+    image: '/images/Linear_regress.jpg',
     featured: true,
     year: 2026,
   },
@@ -583,17 +581,6 @@ Le prochain épisode ? Coder un **arbre de décision** from scratch, pour décou
   //   citations: 43,
   //   tags: ['Federated Learning', 'Differential Privacy', 'NLP', 'Healthcare'],
   // },
-  // {
-  //   id: 'pub4',
-  //   title: 'GraphRec+: Heterogeneous Graph Neural Networks for Session-Based Recommendation',
-  //   authors: ['Alex Chen', 'Wei Liu', 'Carlos Mendez'],
-  //   venue: 'RecSys 2022',
-  //   year: 2022,
-  //   type: 'conference',
-  //   abstract: 'GraphRec+ extends session-based recommendation to heterogeneous graphs, modeling user-item-category-attribute interactions. Our model achieves state-of-the-art performance on five public datasets with a novel temporal graph sampling strategy.',
-  //   arxiv: 'https://arxiv.org/abs/2209.xxxxx',
-  //   citations: 61,
-  //   tags: ['GNN', 'RecSys', 'Graph ML', 'Deep Learning'],
   {
     id: 'encoding-paradigms-categorical-data',
     title: 'Encoding Paradigms: Label vs One-Hot — Choisir la Bonne Représentation pour vos Données Catégorielles',
@@ -673,30 +660,85 @@ L'encodage n'est pas qu'une simple étape technique de formatage. C'est un choix
 // Les fichiers référencés par `thumbnail` et `document` vivent dans public/certifications/
 // et sont donc adressés par un chemin absolu depuis la racine du site.
 export const certifications: Certification[] = [
-  // {
-  //   id: 'tensorflow-developer',
-  //   title: 'TensorFlow Developer Professional Certificate',
-  //   issuer: 'DeepLearning.AI · Coursera',
-  //   issueDate: '2025-06',
-  //   description:
-  //     'Construction, entraînement et déploiement de modèles TensorFlow pour la vision par ordinateur, le NLP et les séries temporelles.',
-  //   skills: ['TensorFlow', 'Keras', 'Computer Vision', 'NLP'],
-  //   credentialId: 'ABCD1234EFGH',
-  //   credentialUrl: 'https://coursera.org/verify/professional-cert/ABCD1234EFGH',
-  //   thumbnail: '/certifications/tensorflow-developer.png',
-  //   document: { type: 'pdf', url: '/certifications/tensorflow-developer.pdf' },
-  //   featured: true,
-  // },
-  // {
-  //   id: 'aws-cloud-practitioner',
-  //   title: 'AWS Certified Cloud Practitioner',
-  //   issuer: 'Amazon Web Services',
-  //   issueDate: '2025-02',
-  //   expiryDate: '2028-02',
-  //   description:
-  //     'Fondamentaux du cloud AWS : services de calcul, stockage et réseau, sécurité, et modèle de facturation.',
-  //   skills: ['AWS', 'Cloud', 'IAM', 'S3'],
-  //   thumbnail: '/certifications/aws-cloud-practitioner.jpg',
-  //   document: { type: 'image', url: '/certifications/aws-cloud-practitioner.jpg' },
-  // },
+  {
+    id: 'ml-from-scratch-journey',
+    title: 'Machine Learning From Scratch — Parcours personnel',
+    issuer: 'Auto-formation · Projets GitHub',
+    issueDate: '2026-03',
+    description:
+      'Parcours pratique centré sur la compréhension profonde des algorithmes : implémentation de la régression linéaire, régression logistique et KNN en Python/NumPy, avec analyse des métriques et visualisations.',
+    skills: ['Python', 'NumPy', 'Machine Learning', 'Optimisation', 'Mathématiques'],
+    credentialUrl: 'https://github.com/RayanCoder681/ML_From_Scratch',
+    thumbnail: '/images/knn.png',
+    document: { type: 'image', url: '/images/knn_debug_errors.png' },
+    featured: true,
+  },
+  {
+    id: 'academic-foundations-cs',
+    title: 'Computer Science Engineering — Foundations in progress',
+    issuer: 'École Nationale Supérieure Polytechnique de Yaoundé',
+    issueDate: '2024-09',
+    description:
+      'Formation d\'ingénieur en informatique avec bases en algorithmique, mathématiques, programmation et systèmes — socle sur lequel je construis ma spécialisation en IA et développement web.',
+    skills: ['Algorithmique', 'Mathématiques', 'Programmation', 'Ingénierie logicielle'],
+    thumbnail: '/images/photo_cv_Crop.jpg',
+  },
+];
+
+export const communityActivities: CommunityActivity[] = [
+  {
+    id: 'tech-meetups-yaounde',
+    title: 'Meetups & événements tech locaux',
+    organization: 'Communauté tech — Yaoundé',
+    role: 'Participant actif',
+    type: 'event',
+    period: '2025 — Présent',
+    location: 'Yaoundé, Cameroun',
+    description:
+      'Participation à des rencontres tech pour échanger autour de l\'IA, du développement logiciel et des parcours étudiants. Ces moments nourrissent ma curiosité et élargissent ma vision du terrain.',
+    highlights: [
+      'Veille sur les tendances IA, data et web',
+      'Échanges avec des étudiants et professionnels du secteur',
+      'Identification de sujets à approfondir dans mes projets personnels',
+    ],
+    image: '/images/community/conference.svg',
+    gallery: ['/images/community/conference.svg', '/images/community/volunteering.svg'],
+    featured: true,
+  },
+  {
+    id: 'ml-study-challenges',
+    title: 'Challenges & pratique ML en autonomie',
+    organization: 'Parcours personnel / communauté en ligne',
+    role: 'Apprenant & builder',
+    type: 'competition',
+    period: '2026',
+    location: 'En ligne / Yaoundé',
+    description:
+      'Participation à des défis d\'apprentissage et mini-compétitions personnelles : implémenter des algorithmes from scratch, comparer les approches, documenter les résultats et partager les leçons.',
+    highlights: [
+      'Implémentation de modèles ML sans bibliothèques haut niveau',
+      'Rédaction d\'articles techniques pour vulgariser les concepts',
+      'Publication du code et des expériences sur GitHub',
+    ],
+    image: '/images/community/competition.svg',
+    gallery: ['/images/community/competition.svg', '/images/community/hackathon.svg'],
+    link: 'https://github.com/RayanCoder681/ML_From_Scratch',
+  },
+  {
+    id: 'knowledge-sharing',
+    title: 'Partage de connaissances & mentorat entre pairs',
+    organization: 'Réseau étudiant',
+    role: 'Contributeur',
+    type: 'volunteering',
+    period: '2024 — Présent',
+    location: 'Yaoundé, Cameroun',
+    description:
+      'Aide entre pairs sur les bases de la programmation, les mathématiques pour l\'IA et la structuration de projets. Expliquer un concept est pour moi le meilleur moyen de le maîtriser.',
+    highlights: [
+      'Explication de concepts Python, ML et logique algorithmique',
+      'Relecture et conseils sur des projets étudiants',
+      'Promotion d\'une approche "comprendre avant d\'utiliser"',
+    ],
+    image: '/images/community/volunteering.svg',
+  },
 ];

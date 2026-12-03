@@ -42,9 +42,9 @@ const About = () => {
           animate={inView ? 'visible' : 'hidden'}
           className="flex items-center gap-4 mb-16"
         >
-          <motion.span variants={fadeInUp} className="section-tag">01.</motion.span>
+          <motion.span variants={fadeInUp} className="section-tag">Chapitre 01</motion.span>
           <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-white">
-            About Me
+            Mon histoire
           </motion.h2>
           <motion.div
             variants={fadeInUp}
@@ -88,7 +88,7 @@ const About = () => {
                       <User className="w-10 h-10 text-neural-300/30" />
                       <div className="absolute inset-0 rounded-full border border-neural-300/40 animate-ping opacity-10" style={{ animationDuration: '3s' }} />
                     </div>
-                    <p className="font-mono text-[10px] text-neural-300/50 uppercase tracking-[0.2em]">Biometric Scan Required</p>
+                    <p className="font-mono text-[10px] text-neural-300/50 uppercase tracking-[0.2em]">Portrait du parcours</p>
                     <div className="mt-4 px-4 py-2 border border-neural-300/10 rounded font-mono text-[9px] text-void-300 bg-void-950/50">
                       ID: {personalInfo.name.toUpperCase().replace(' ', '_')}
                     </div>
@@ -97,6 +97,7 @@ const About = () => {
                   {/* Actual image placeholder - Ready for user to swap */}
 
                   <img
+                    loading="lazy"
                     src="/images/photo_cv_Crop.jpg"
                     alt={personalInfo.name}
                     className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 relative z-0"
@@ -113,7 +114,7 @@ const About = () => {
                     className="bg-void-900/90 backdrop-blur-md border-l-2 border-neural-300 px-3 py-1.5 flex flex-col gap-0.5"
                   >
                     <span className="font-mono text-[8px] text-neural-400 uppercase tracking-tighter">Status</span>
-                    <span className="font-mono text-[10px] text-neural-300">AUTHORIZED</span>
+                    <span className="font-mono text-[10px] text-neural-300">EN ÉVOLUTION</span>
                   </motion.div>
                   <motion.div
                     initial={{ opacity: 0, x: -10 }}
