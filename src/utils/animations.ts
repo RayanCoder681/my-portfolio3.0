@@ -87,12 +87,12 @@ export const cardHover = {
 export const glowPulse: Variants = {
   animate: {
     boxShadow: [
-      '0 0 10px rgba(0, 239, 255, 0.2)',
-      '0 0 30px rgba(0, 239, 255, 0.5)',
-      '0 0 10px rgba(0, 239, 255, 0.2)',
+      '0 8px 24px rgba(17, 24, 39, 0.06)',
+      '0 14px 36px rgba(17, 24, 39, 0.12)',
+      '0 8px 24px rgba(17, 24, 39, 0.06)',
     ],
     transition: {
-      duration: 2,
+      duration: 2.4,
       repeat: Infinity,
       ease: 'easeInOut',
     },

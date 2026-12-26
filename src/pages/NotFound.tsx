@@ -4,22 +4,24 @@ import { Home, Brain } from 'lucide-react';
 
 const NotFound = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-center">
+    <div className="min-h-screen flex items-center justify-center px-6">
+      <div className="glass-surface rounded-[2rem] p-10 sm:p-14 text-center max-w-lg w-full">
         <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
+          initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="mb-8"
+          transition={{ duration: 0.45 }}
+          className="mb-6"
         >
-          <Brain className="w-24 h-24 text-neural-300/20 mx-auto" />
+          <div className="w-16 h-16 rounded-full glass-pill flex items-center justify-center mx-auto">
+            <Brain className="w-8 h-8 text-neutral-900" />
+          </div>
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="font-display text-8xl font-bold gradient-text mb-4"
+          transition={{ delay: 0.15 }}
+          className="font-display text-7xl font-bold gradient-text mb-3"
         >
           404
         </motion.h1>
@@ -27,23 +29,23 @@ const NotFound = () => {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="font-mono text-void-200 mb-8"
+          transition={{ delay: 0.25 }}
+          className="font-mono text-sm text-neutral-600 mb-8"
         >
-          <span className="text-neural-300">NullPointerException</span>: Page not found in the neural network.
+          Cette page est introuvable dans le portfolio.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.35 }}
         >
           <Link
             to="/"
-            className="btn-neural inline-flex items-center gap-2 px-6 py-3 rounded"
+            className="btn-neural inline-flex items-center gap-2 px-6 py-3 rounded-full"
           >
             <Home className="w-4 h-4" />
-            Back to Home
+            Retour à l&apos;accueil
           </Link>
         </motion.div>
       </div>

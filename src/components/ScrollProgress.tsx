@@ -2,18 +2,8 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 
 const ScrollProgress = () => {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
-  return (
-    <motion.div
-      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-neural-300 via-violet-500 to-plasma-500 origin-left z-[60]"
-      style={{ scaleX }}
-    />
-  );
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  return <motion.div className="fixed top-0 left-0 right-0 h-[2px] prism-bar z-[60] origin-left opacity-80" style={{ scaleX }} />;
 };
 
 export default ScrollProgress;

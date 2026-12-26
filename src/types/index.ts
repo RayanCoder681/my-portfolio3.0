@@ -57,16 +57,27 @@ export interface Publication {
   tags: string[];
 }
 
+export interface SourceLink {
+  label: string;
+  url: string;
+}
+
 export interface Certification {
   id: string;
   title: string;
+  category?: 'formation' | 'participation' | 'competition' | 'certification';
   issuer: string;
+  platform?: string;
+  module?: string;
+  duration?: string;
+  instructors?: string[];
   issueDate: string; // ISO 'YYYY-MM' ou 'YYYY-MM-DD'
   expiryDate?: string;
   description: string;
   skills: string[];
   credentialId?: string;
   credentialUrl?: string;
+  sources?: SourceLink[];
   /** Vignette affichée sur la carte : badge, logo ou screenshot. */
   thumbnail?: string;
   /** Document officiel ouvert dans la modale. */
@@ -74,6 +85,24 @@ export interface Certification {
     type: 'pdf' | 'image';
     url: string;
   };
+  featured?: boolean;
+}
+
+export interface CommunityActivity {
+  id: string;
+  title: string;
+  organization: string;
+  role: string;
+  type: 'event' | 'competition' | 'hackathon' | 'volunteering' | 'club' | 'conference';
+  period: string;
+  certificateDate?: string;
+  location: string;
+  description: string;
+  highlights: string[];
+  image: string;
+  gallery?: string[];
+  link?: string;
+  sources?: SourceLink[];
   featured?: boolean;
 }
 

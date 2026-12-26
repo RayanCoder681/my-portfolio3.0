@@ -1,2 +1,20 @@
-onlyBuiltDependencies:
-  - esbuild
+packages:
+  - '.'
+
+# Peer resolution for this single-package project
+autoInstallPeers: true
+strictPeerDependencies: false
+
+# Réseau : tolérance aux connexions lentes / instables
+fetchRetries: 5
+fetchTimeout: 180000
+networkConcurrency: 6
+
+# pnpm v11+ : `onlyBuiltDependencies` a été remplacé par `allowBuilds`.
+# On autorise uniquement le build d'esbuild, nécessaire à Vite.
+allowBuilds:
+  esbuild: true
+
+# Les paquets non listés ci-dessus ne bloquent pas l'installation :
+# leurs scripts de build sont ignorés (pnpm approve-builds pour les activer).
+strictDepBuilds: false

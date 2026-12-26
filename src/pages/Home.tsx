@@ -7,6 +7,7 @@ import Projects from '../components/Projects';
 import Experience from '../components/Experience';
 import Publications from '../components/Publications';
 import Certifications from '../components/Certifications';
+import Community from '../components/Community';
 import Contact from '../components/Contact';
 
 const Home = () => {
@@ -20,6 +21,7 @@ const Home = () => {
     let finalSectionId = sectionId;
     if (sectionId === 'project') finalSectionId = 'projects';
     if (sectionId === 'publication') finalSectionId = 'publications';
+    if (sectionId === 'community') finalSectionId = 'community';
 
     if (finalSectionId) {
       const el = document.getElementById(finalSectionId);
@@ -34,13 +36,14 @@ const Home = () => {
   }, [pathname]);
 
   return (
-    <main>
+    <main id="main-content">
       <Hero />
       <About />
       <Skills />
       <Projects />
       <Experience />
       <Publications />
+      <Community />
       <Certifications />
       <Contact />
     </main>

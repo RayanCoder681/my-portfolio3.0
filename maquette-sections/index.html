@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maquette — Vie associative & Certifications | Rayan Diatsa</title>
+  <meta name="description" content="Maquette HTML/CSS/JS des sections Vie associative et Certifications du portfolio de Rayan Diatsa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="brand-dot"></span>Rayan<span class="accent">.</span>Diatsa <span class="muted">/ maquette sections</span></div>
+      <nav class="nav">
+        <a href="#story">Parcours</a>
+        <a href="#community">Vie associative</a>
+        <a href="#certifications">Certifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / STORY INTRO -->
+    <section class="hero container" id="story">
+      <p class="eyebrow">Aperçu maquette · portfolio narratif</p>
+      <h1>Mon parcours, raconté comme une <span class="gradient">histoire</span>.</h1>
+      <p class="lead">Cette maquette présente l'idée pour deux nouvelles parties du portfolio : une section <strong>Vie associative</strong> en timeline immersive (événements, compétitions, communauté) et une section <strong>Certifications</strong> plus claire, visuelle et crédible.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-value">3</span><span class="stat-label">Chapitres communauté</span></div>
+        <div class="stat"><span class="stat-value">2</span><span class="stat-label">Certifications mises en avant</span></div>
+        <div class="stat"><span class="stat-value">1</span><span class="stat-label">Parcours en évolution</span></div>
+      </div>
+      <div class="story-strip">
+        <div class="story-step active"><span>01</span>Apprendre</div>
+        <div class="story-line"></div>
+        <div class="story-step"><span>02</span>Construire</div>
+        <div class="story-line"></div>
+        <div class="story-step"><span>03</span>Partager</div>
+        <div class="story-line"></div>
+        <div class="story-step"><span>04</span>Grandir</div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY / VIE ASSOCIATIVE -->
+    <section class="section container" id="community">
+      <div class="section-head">
+        <p class="eyebrow">Chapitre 06</p>
+        <div class="section-title-row">
+          <h2>Vie associative</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="section-lead">Au-delà du code, je grandis aussi par la communauté : événements tech, défis, partage et rencontres. Chaque carte raconte un moment qui a façonné mon parcours.</p>
+      </div>
+
+      <div class="filters" aria-label="Filtres vie associative">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="event">Événements</button>
+        <button class="filter-btn" data-filter="competition">Compétitions</button>
+        <button class="filter-btn" data-filter="volunteering">Engagement</button>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal" data-type="event">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2025 — Présent</div>
+          <button class="event-card" data-modal="modal-event-1">
+            <div class="event-media">
+              <img src="assets/conference.svg" alt="Illustration d'un événement tech" loading="lazy">
+              <span class="pill pill-cyan">Événement</span>
+            </div>
+            <div class="event-body">
+              <p class="meta">Communauté tech — Yaoundé</p>
+              <h3>Meetups & événements tech locaux</h3>
+              <p class="desc">Participation à des rencontres autour de l'IA, du logiciel et des parcours étudiants. L'occasion d'écouter, poser des questions et élargir ma vision.</p>
+              <div class="card-footer">
+                <span class="meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>Yaoundé, Cameroun</span>
+                <span class="link-hint">Voir l'histoire →</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="timeline-item reveal" data-type="competition">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2026</div>
+          <button class="event-card" data-modal="modal-event-2">
+            <div class="event-media">
+              <img src="assets/competition.svg" alt="Illustration d'une compétition" loading="lazy">
+              <span class="pill pill-orange">Compétition</span>
+            </div>
+            <div class="event-body">
+              <p class="meta">Parcours personnel / communauté en ligne</p>
+              <h3>Challenges & pratique ML en autonomie</h3>
+              <p class="desc">Des défis pour transformer la théorie en pratique : implémenter, mesurer, échouer, corriger, puis partager les résultats et le code.</p>
+              <div class="card-footer">
+                <span class="meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Apprenant & builder</span>
+                <span class="link-hint">Voir l'histoire →</span>
+              </div>
+            </div>
+          </button>
+        </article>
+
+        <article class="timeline-item reveal" data-type="volunteering">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024 — Présent</div>
+          <button class="event-card" data-modal="modal-event-3">
+            <div class="event-media">
+              <img src="assets/volunteering.svg" alt="Illustration de partage communautaire" loading="lazy">
+              <span class="pill pill-green">Engagement</span>
+            </div>
+            <div class="event-body">
+              <p class="meta">Réseau étudiant</p>
+              <h3>Partage de connaissances entre pairs</h3>
+              <p class="desc">Expliquer des concepts de programmation, maths et ML à d'autres étudiants. Enseigner m'oblige à être clair, précis et utile.</p>
+              <div class="card-footer">
+                <span class="meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>Yaoundé</span>
+                <span class="link-hint">Voir l'histoire →</span>
+              </div>
+            </div>
+          </button>
+        </article>
+      </div>
+      <p class="hint-note"><span class="accent-dot"></span>Idée portfolio : remplacer ces cartes par tes vrais événements (photos, affiche, équipe, résultat, lien). La modale peut contenir une galerie.</p>
+    </section>
+    <!-- CERTIFICATIONS -->
+    <section class="section container" id="certifications">
+      <div class="section-head">
+        <p class="eyebrow">Chapitre 07</p>
+        <div class="section-title-row">
+          <h2>Certifications</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="section-lead">Les certifications sont présentées comme des preuves claires : intitulé, organisme, date, compétences, aperçu du document et lien de vérification.</p>
+      </div>
+
+      <div class="cert-grid">
+        <article class="cert-card reveal">
+          <div class="cert-media">
+            <img src="assets/knn.png" alt="Aperçu visuel d'un projet/certification ML" loading="lazy">
+            <div class="cert-badge">Mise en avant</div>
+          </div>
+          <div class="cert-body">
+            <p class="meta accent-mono">Auto-formation · Projets GitHub</p>
+            <h3>Machine Learning From Scratch — Parcours personnel</h3>
+            <p class="meta">Mars 2026</p>
+            <p class="desc">Implémentation de la régression linéaire, régression logistique et KNN en Python/NumPy, avec métriques, visualisations et documentation.</p>
+            <div class="tags">
+              <span>Python</span><span>NumPy</span><span>Machine Learning</span><span>Maths</span>
+            </div>
+            <div class="cert-actions">
+              <button class="btn-primary" data-modal="modal-cert-1">Voir le certificat</button>
+              <a class="btn-ghost" href="https://github.com/RayanCoder681/ML_From_Scratch" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <div class="cert-media cert-media-photo">
+            <img src="assets/photo_cv_Crop.jpg" alt="Portrait de Rayan Diatsa" loading="lazy">
+          </div>
+          <div class="cert-body">
+            <p class="meta accent-mono">ENSP Yaoundé</p>
+            <h3>Computer Science Engineering — Foundations in progress</h3>
+            <p class="meta">Sept. 2024 — Présent</p>
+            <p class="desc">Formation d'ingénieur en informatique : algorithmique, mathématiques, programmation et systèmes. Le socle de ma spécialisation en IA et web.</p>
+            <div class="tags">
+              <span>Algorithmique</span><span>Maths</span><span>Programmation</span><span>Ingénierie</span>
+            </div>
+            <div class="cert-actions">
+              <button class="btn-primary" data-modal="modal-cert-2">Voir le détail</button>
+              <span class="muted small">Vignette / document à remplacer</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card cert-card-placeholder reveal">
+          <div class="cert-placeholder-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15.5 8.5 17.5l.7-3.9L6.4 10.9l3.9-.6L12 6.8l1.7 3.5 3.9.6-2.8 2.7.7 3.9z"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <p class="meta accent-mono">Emplacement prêt</p>
+          <h3>Ta prochaine certification ici</h3>
+          <p class="desc">Cette carte montre comment les certificats Drive seront intégrés : miniature, nom, organisme, date, compétences et bouton de vérification.</p>
+          <div class="dropzone">
+            <strong>À ajouter depuis ton lien Drive</strong>
+            <span>PDF / image + ID de vérification</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta container">
+      <div class="cta-card">
+        <div>
+          <p class="eyebrow">Prochaine étape</p>
+          <h2>Prêt à intégrer tes vrais certificats.</h2>
+          <p class="section-lead">Envoie le lien Drive (ou les fichiers) : je remplace les placeholders, j'ajoute les aperçus, et je connecte la vérification.</p>
+        </div>
+        <a class="btn-primary" href="mailto:rayandiatsa@gmail.com">Contacter Rayan</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALS -->
+  <div class="modal" id="modal-event-1" aria-hidden="true" role="dialog" aria-label="Détail événement">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Fermer">×</button>
+      <div class="modal-media"><img src="assets/conference.svg" alt="Événement tech"></div>
+      <div class="modal-content">
+        <p class="pill pill-cyan">Événement · 2025 — Présent</p>
+        <h3>Meetups & événements tech locaux</h3>
+        <p class="meta accent-mono">Communauté tech — Yaoundé · Participant actif</p>
+        <p class="desc">Ces rencontres m'ont permis de sortir de l'apprentissage solitaire. J'y découvre comment d'autres construisent, posent des questions, et transforment une idée en produit.</p>
+        <h4>Temps forts</h4>
+        <ul class="checklist">
+          <li>Veille sur les tendances IA, data et web.</li>
+          <li>Échanges avec des étudiants et professionnels du secteur.</li>
+          <li>Nouvelles idées à tester dans mes projets personnels.</li>
+        </ul>
+        <div class="gallery">
+          <img src="assets/conference.svg" alt="Photo événement 1">
+          <img src="assets/hackathon.svg" alt="Photo événement 2">
+          <img src="assets/volunteering.svg" alt="Photo événement 3">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-event-2" aria-hidden="true" role="dialog" aria-label="Détail compétition">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Fermer">×</button>
+      <div class="modal-media"><img src="assets/competition.svg" alt="Compétition"></div>
+      <div class="modal-content">
+        <p class="pill pill-orange">Compétition · 2026</p>
+        <h3>Challenges & pratique ML en autonomie</h3>
+        <p class="meta accent-mono">Apprenant & builder</p>
+        <p class="desc">Je me donne des défis concrets : réimplémenter un algorithme, comprendre ses maths, mesurer ses performances et écrire ce que j'ai appris.</p>
+        <h4>Temps forts</h4>
+        <ul class="checklist">
+          <li>Implémentation de modèles ML sans bibliothèques haut niveau.</li>
+          <li>Rédaction d'articles techniques pour vulgariser les concepts.</li>
+          <li>Publication du code et des expériences sur GitHub.</li>
+        </ul>
+        <a class="btn-primary inline" href="https://github.com/RayanCoder681/ML_From_Scratch" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-event-3" aria-hidden="true" role="dialog" aria-label="Détail engagement">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Fermer">×</button>
+      <div class="modal-media"><img src="assets/volunteering.svg" alt="Engagement communautaire"></div>
+      <div class="modal-content">
+        <p class="pill pill-green">Engagement · 2024 — Présent</p>
+        <h3>Partage de connaissances entre pairs</h3>
+        <p class="meta accent-mono">Réseau étudiant · Contributeur</p>
+        <p class="desc">Aider un pair à débugger, comprendre un gradient ou structurer un projet, c'est aussi une façon de consolider mes bases.</p>
+        <h4>Temps forts</h4>
+        <ul class="checklist">
+          <li>Explication de concepts Python, ML et logique algorithmique.</li>
+          <li>Relecture et conseils sur des projets étudiants.</li>
+          <li>Promotion d'une approche "comprendre avant d'utiliser".</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-cert-1" aria-hidden="true" role="dialog" aria-label="Détail certification">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Fermer">×</button>
+      <div class="modal-media contain"><img src="assets/knn_debug_errors.png" alt="Aperçu du document"></div>
+      <div class="modal-content">
+        <p class="pill pill-cyan">Certification / parcours · Mars 2026</p>
+        <h3>Machine Learning From Scratch — Parcours personnel</h3>
+        <p class="meta accent-mono">Auto-formation · Projets GitHub</p>
+        <p class="desc">Un parcours pratique centré sur la compréhension profonde : mathématiques, implémentation NumPy, métriques et visualisation des résultats.</p>
+        <div class="tags"><span>Python</span><span>NumPy</span><span>Optimisation</span><span>ML</span></div>
+        <div class="cert-actions">
+          <a class="btn-primary" href="https://github.com/RayanCoder681/ML_From_Scratch" target="_blank" rel="noopener">Voir la source</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-cert-2" aria-hidden="true" role="dialog" aria-label="Détail formation">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Fermer">×</button>
+      <div class="modal-media contain"><img src="assets/photo_cv_Crop.jpg" alt="Photo de profil"></div>
+      <div class="modal-content">
+        <p class="pill pill-violet">Formation · 2024 — Présent</p>
+        <h3>Computer Science Engineering — Foundations in progress</h3>
+        <p class="meta accent-mono">École Nationale Supérieure Polytechnique de Yaoundé</p>
+        <p class="desc">Cette formation constitue la base théorique et technique de mon parcours : rigueur, algorithmique, mathématiques et ingénierie.</p>
+        <div class="tags"><span>Algorithmique</span><span>Maths</span><span>Programmation</span><span>Systèmes</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer container">
+    <p>Maquette statique HTML/CSS/JS — sections <span class="accent-mono">Vie associative</span> & <span class="accent-mono">Certifications</span> pour le portfolio de Rayan Diatsa.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
