@@ -1,0 +1,168 @@
+%-------------------------
+% Resume in LaTeX — AI / Machine Learning Focus (Strictly 1-Page A4)
+% Tailored for: TReND AI Course in Computational Neuroscience & Machine Learning Basics
+% Author: Diatsa Segning Roosvelt (Rayan Diatsa)
+% Style: Classic monochrome academic/engineering resume (no colors, ATS-friendly)
+% Compiles cleanly with: tectonic, pdflatex, xelatex, or Overleaf
+%-------------------------
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=0.45in,right=0.45in,top=0.32in,bottom=0.28in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+% Crisp classic monochrome headings with clean thin rule
+\titleformat{\section}{\scshape\raggedright\normalsize\bfseries}{}{0em}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{4.5pt}{2pt}
+
+\newcommand{\entry}[4]{%
+  \vspace{1.2pt}%
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
+    \textbf{\fontsize{8.3}{9.6}\selectfont #1} & {\fontsize{7.7}{9.0}\selectfont #2} \\
+    \textit{\fontsize{7.6}{8.9}\selectfont #3} & \textit{\fontsize{7.6}{8.9}\selectfont #4} \\
+  \end{tabular*}%
+  \par\vspace{0.8pt}%
+}
+
+\newcommand{\proj}[2]{%
+  \vspace{1.2pt}%
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
+    {\fontsize{8.1}{9.4}\selectfont #1} & {\fontsize{7.7}{9.0}\selectfont #2} \\
+  \end{tabular*}%
+  \par\vspace{0.8pt}%
+}
+
+\newenvironment{bullets}{%
+  \begin{itemize}[leftmargin=0.14in, label=$\bullet$, itemsep=0.5pt, topsep=0pt, parsep=0pt, partopsep=0pt]%
+  \fontsize{7.6}{9.0}\selectfont%
+}{%
+  \end{itemize}\vspace{1pt}%
+}
+
+%-------------------------------------------
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+  {\LARGE\bfseries DIATSA SEGNING ROOSVELT \normalfont\normalsize(Rayan Diatsa)}\\[2pt]
+  {\fontsize{8.4}{9.8}\selectfont\textbf{Computer Science Engineering Student \enspace\textbar\enspace Machine Learning \& Applied Mathematics}}\\[2.5pt]
+  {\fontsize{7.9}{9.4}\selectfont
+  Yaound\'e, Cameroon \enspace\textbar\enspace
+  +237 681 133 187 \enspace\textbar\enspace
+  \href{mailto:rayandiatsa@gmail.com}{rayandiatsa@gmail.com} \enspace\textbar\enspace
+  \href{https://rayan-diatsa.vercel.app}{rayan-diatsa.vercel.app}\\
+  \href{https://github.com/RayanCoder681}{github.com/RayanCoder681} \enspace\textbar\enspace
+  \href{https://linkedin.com/in/rayan-diatsa-0a539734a}{linkedin.com/in/rayan-diatsa-0a539734a} \enspace\textbar\enspace
+  \href{https://drive.google.com/drive/folders/1kORgFqbQaflCOUhAYkX9rMkRKST3f94J}{Certificates (Google Drive)}}
+\end{center}
+\vspace{-4pt}
+
+%---------- PROFILE ----------
+\section{Profile}
+{\fontsize{7.8}{9.4}\selectfont
+Undergraduate Computer Science Engineering student at the \'Ecole Nationale Sup\'erieure Polytechnique de Yaound\'e (ENSPY), focused on understanding machine learning and mathematical modeling from first principles. Experienced in implementing core ML algorithms from scratch in NumPy, building end-to-end supervised and unsupervised pipelines with Scikit-learn, and studying neural network foundations. Applying to the \textbf{TReND AI Course in Computational Neuroscience and Machine Learning Basics} to strengthen theoretical modeling and neural computation skills.\par}
+
+%---------- EDUCATION ----------
+\section{Education}
+\entry
+  {\'Ecole Nationale Sup\'erieure Polytechnique de Yaound\'e (ENSPY)}{2024 -- 2029 (Expected)}
+  {Engineering Degree in Computer Science --- University of Yaound\'e I}{Yaound\'e, Cameroon}
+\begin{bullets}
+  \item Coursework: linear algebra, calculus, probability \& statistics, algorithms, numerical analysis, Unix/Linux systems, and software engineering.
+  \item Active member of \textbf{AI Cell ENSPY} and the Computer Science Engineering Club.
+\end{bullets}
+\entry
+  {Lyc\'ee de la Cit\'e Verte}{2017 -- 2024}
+  {Baccalaur\'eat C (Mathematics \& Physics) --- Distinction: Tr\`es Bien}{Yaound\'e, Cameroon}
+
+%---------- MACHINE LEARNING EXPERIENCE ----------
+\section{Machine Learning Experience}
+\entry
+  {Codveda Technologies --- Machine Learning Internship}{Aug 2026 -- Sep 2026}
+  {Machine Learning Intern (Remote) \enspace\textbar\enspace \href{https://github.com/RayanCoder681/ml-intern-projects}{github.com/RayanCoder681/ml-intern-projects}}{Intern ID: CV/A1/84806 \textbar\ Cert.: 10 Sep 2026}
+\begin{bullets}
+  \item Completed a certified internship focused on \textbf{data preprocessing, exploratory data analysis (EDA), model development}, and practical ML across 3 progressive levels (9 notebooks) on Iris, House Prices, Customer Churn, and Sentiment datasets.
+  \item \textbf{Level 1 (Fundamentals):} reusable leak-free preprocessing pipelines (imputation, encoding, scaling, split), linear regression (OLS, $R^2$, MSE), and KNN classifier with systematic $K$ comparison.
+  \item \textbf{Level 2 (Core Models):} logistic regression (odds, precision/recall, ROC), pruned decision trees (visualization, F1), and K-Means clustering (elbow method, scatter visualization, cluster interpretation).
+  \item \textbf{Level 3 (Advanced Methods):} Random Forests (hyperparameter tuning, cross-validation, feature importances), SVMs (linear vs.\ RBF kernels, decision boundaries, AUC), and feedforward neural networks (layers, train/val loss curves).
+\end{bullets}
+
+\entry
+  {Independent Study \& First-Principles ML}{Jan 2026 -- Present}
+  {Self-Directed AI/ML Builder}{Yaound\'e, Cameroon}
+\begin{bullets}
+  \item Studying mathematical foundations of ML and neural computation: linear algebra, gradient-based optimization, binary cross-entropy, perceptron, and multi-layer perceptron backpropagation; publishing technical notes on scientific pitfalls (data leakage, encoding paradigms).
+\end{bullets}
+
+%---------- PROJECTS ----------
+\section{Selected AI \& Machine Learning Projects}
+\proj
+  {\textbf{ML From Scratch} \textbar\ \emph{Python, NumPy, Pandas, Matplotlib} \textbar\ \href{https://github.com/RayanCoder681/ML_From_Scratch}{github.com/RayanCoder681/ML\_From\_Scratch}}{2026}
+\begin{bullets}
+  \item Implemented core ML algorithms without high-level ML libraries: \textbf{Linear Regression} (OLS closed-form \& gradient descent), \textbf{K-Nearest Neighbors} (classifier \& regressor; Euclidean, Manhattan, Minkowski distances; cross-validation for $K$), and \textbf{Logistic Regression} (sigmoid, clipped log-loss, Z-score normalization, forward/backward loop).
+  \item Enforced strict fit-on-train / transform-on-test hygiene to prevent data leakage; analyzed learning-rate sensitivity, feature scaling, and NumPy broadcasting.
+\end{bullets}
+
+\proj
+  {\textbf{Yaound\'e Mobility Prediction Hackathon (Yango $\times$ Zindi)} \textbar\ \emph{Python, ML, Tabular Data}}{Apr 2026}
+\begin{bullets}
+  \item Competed with Team RayanVolt in Cameroon's first Yango $\times$ Zindi hackathon (300+ participants) predicting taxi ride durations in Yaound\'e from real trip and weather data.
+\end{bullets}
+
+\proj
+  {\textbf{Technical AI/ML Writing Series} \textbar\ \href{https://rayan-diatsa.vercel.app/publications}{rayan-diatsa.vercel.app/publications}}{2026}
+\begin{bullets}
+  \item Authored reproducible articles with Python code: \emph{Data Leakage in Preprocessing}, \emph{Logistic Regression from Scratch}, and \emph{Encoding Paradigms (Label vs.\ One-Hot)}.
+\end{bullets}
+
+\proj
+  {\textbf{Shor's Algorithm Implementation \& Post-Quantum Cryptography} \textbar\ \href{https://github.com/RayanCoder681/shor_implementation}{GitHub}}{2026}
+\begin{bullets}
+  \item Educational implementation of Shor's algorithm paired with a technical presentation on post-quantum cryptography and crypto-agility.
+\end{bullets}
+
+%---------- TECHNICAL SKILLS ----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0in, label={}, itemsep=1.2pt, topsep=0pt, parsep=0pt, partopsep=0pt]
+  \fontsize{7.7}{9.3}\selectfont
+  \item \textbf{Machine Learning \& Data Science:} NumPy, Pandas, SciPy, Scikit-learn, Matplotlib, Seaborn, Supervised \& Unsupervised Learning, EDA, Model Evaluation (ROC/AUC, F1, CV, MSE, $R^2$), Data Preprocessing, From-Scratch Optimization.
+  \item \textbf{AI Foundations \& LLM APIs:} Neural Network Fundamentals (Perceptron, MLP, Backpropagation), Introductory TensorFlow/Keras \& PyTorch, OpenAI API, Prompt \& Context Engineering, Agentic Coding Workflows (Claude Code, Skills, Subagents).
+  \item \textbf{Programming \& Tools:} Python (primary), SQL, Bash/Linux, Git/GitHub, Jupyter Notebooks, TypeScript/JavaScript, React, \LaTeX.
+  \item \textbf{Languages:} French (Native) \enspace\textbar\enspace English (Intermediate -- B1; technical reading \& writing).
+\end{itemize}
+
+%---------- CERTIFICATIONS ----------
+\section{AI, ML \& Scientific Certifications (2026)}
+\begin{bullets}
+  \item \textbf{Machine Learning Internship Completion Certificate} --- Codveda Technologies (Sep 2026 \textbar\ Intern ID: CV/A1/84806).
+  \item \textbf{Working with the OpenAI API} --- DataCamp (3 h, Dec 2026 \textbar\ ID: 50,396,503).
+  \item \textbf{International Computer Science Competition (ICSC)} --- Qualification Round (Jul 2026 \textbar\ Verify-ID: QR-2026-1038063EDF19).
+  \item \textbf{Claude Code 101, Introduction to Agent Skills \& Subagents} --- Anthropic Academy (Jun 2026).
+  \item \textbf{Start Writing Prompts like a Pro} --- Google / Coursera (Apr 2026 \textbar\ ID: 6QTMPD7UFA9T).
+  \item \textbf{NumPy, SciPy, Matplotlib \& Pandas A--Z: Machine Learning} --- Udemy / Sara Academy (6.5 h, Feb 2026).
+  \item \textbf{Google Cloud GenAI Leader: Complete Training} --- Udemy (1.5 h, Jan 2026).
+  \item \textbf{Machine Learning Training Session} --- AI Cell ENSPY, signed by J.\ Assiene (Google DeepMind) \& B.\ Tchoutzine (Mar 2026).
+\end{bullets}
+
+%---------- COMMUNITY ----------
+\section{Competitions, Conferences \& Community}
+\begin{bullets}
+  \item \textbf{NASA Space Apps Challenge 2026} --- \emph{Galactic Problem Solver} (Nov 2026; open NASA data \& team prototyping).
+  \item \textbf{DevFest Yaound\'e 2026} --- Attendee, GDG Yaound\'e (Nov 2026; AI/Gemini, Cloud \& Web tracks \textbar\ ID: DFY26-0QM8-7EN4).
+  \item \textbf{Cameroon International Tech Summit (CITS) 2026} --- Participant, Mountain Hub / GIZ / UNDP (Oct 2026; Palais des Congr\`es, Yaound\'e).
+  \item \textbf{AI Cell ENSPY} --- Active member engaged in peer ML training sessions, technical discussions, and knowledge sharing (2026 -- Present).
+\end{bullets}
+
+\end{document}
