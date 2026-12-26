@@ -11,12 +11,18 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
+
+# pnpm
+.pnpm-store/
+.pnpm-debug.log*
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+.vercel
 *.suo
 *.ntvs*
 *.njsproj
