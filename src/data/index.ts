@@ -132,6 +132,28 @@ export const projects: Project[] = [
   //   year: 2022,
   // },
   {
+    id: 'codveda-ml-internship-projects',
+    title: 'Codveda ML Internship — 9 Notebooks',
+    subtitle: 'End-to-End Pipelines (3 Levels)',
+    description: 'Portfolio of 9 machine learning notebooks completed during my Codveda Technologies internship (ID: CV/A1/84806): preprocessing, supervised/unsupervised learning, and neural networks.',
+    longDescription: `Completed across 3 progressive levels during my Machine Learning Internship at Codveda Technologies (August–September 2026):
+• Level 1 (Fundamentals): reusable leak-free preprocessing pipelines (Iris, missing values, encoding, scaling), linear regression (OLS, R², MSE), and KNN classifier with systematic K comparison.
+• Level 2 (Core Models): logistic regression (odds, precision/recall, ROC), pruned decision trees (visualization, F1), and K-Means clustering (elbow method, cluster interpretation).
+• Level 3 (Advanced Methods): Random Forest (hyperparameter tuning, cross-validation, feature importances), SVM (linear vs. RBF kernels, decision boundaries, AUC), and feedforward neural networks (train/val loss curves).`,
+    tags: ['Machine Learning', 'Scikit-learn', 'EDA', 'Internship'],
+    category: 'machine-learning',
+    metrics: [
+      { label: 'Notebooks', value: '9' },
+      { label: 'Niveaux', value: '3' },
+      { label: 'Datasets', value: '4' },
+    ],
+    technologies: ['Python', 'NumPy', 'Pandas', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'TensorFlow'],
+    github: 'https://github.com/RayanCoder681/ml-intern-projects',
+    image: '/certifications/thumbs/stage-ml-codveda.jpg',
+    featured: true,
+    year: 2026,
+  },
+  {
     id: 'linear-regression-scratch',
     title: 'Linear Regression from Scratch',
     subtitle: 'OLS & Gradient Descent Implementation',
@@ -294,6 +316,22 @@ export const skillCategories: SkillCategory[] = [
 ];
 
 export const experiences: Experience[] = [
+  {
+    id: 'codveda-ml-intern',
+    company: 'Codveda Technologies',
+    role: 'Stagiaire Machine Learning (Remote)',
+    period: 'Août 2026 — Sept 2026',
+    location: 'À distance · ID: CV/A1/84806',
+    type: 'internship',
+    description:
+      "Stage pratique en Machine Learning (certificat délivré le 10 septembre 2026) couvrant le prétraitement des données, l'analyse exploratoire (EDA) et le développement de modèles supervisés, non supervisés et de réseaux de neurones à travers 9 notebooks progressifs.",
+    achievements: [
+      'Niveau 1 — Fondamentaux : pipelines de prétraitement sans fuite de données (Iris), régression linéaire (R², MSE) et KNN avec comparaison systématique de K',
+      'Niveau 2 — Modèles classiques : régression logistique (odds, précision/rappel, ROC), arbres de décision élagués (F1) et clustering K-Means (méthode du coude)',
+      'Niveau 3 — Méthodes avancées : Random Forest (tuning, validation croisée, importances), SVM (noyaux linéaire vs RBF, AUC) et réseau de neurones (courbes de perte train/val)',
+    ],
+    stack: ['Python', 'NumPy', 'Pandas', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'TensorFlow'],
+  },
   {
     id: 'exp1',
     company: 'Projets personnels',
@@ -727,6 +765,34 @@ export const certifications: Certification[] = [
     ],
     thumbnail: '/certifications/thumbs/cits-2026.jpg',
     document: { type: 'pdf', url: '/certifications/cits-2026.pdf' },
+  },
+  {
+    id: 'stage-ml-codveda',
+    title: 'Machine Learning Internship — Codveda Technologies',
+    category: 'certification',
+    issuer: 'Codveda Technologies',
+    platform: 'Codveda Technologies',
+    duration: 'Août – Sept 2026',
+    issueDate: '2026-09-10',
+    description:
+      "Certificat de fin de stage en Machine Learning chez Codveda Technologies (période : août–septembre 2026). Travaux réalisés sur 9 notebooks (3 niveaux) : prétraitement de données, analyse exploratoire (EDA), régression linéaire/logistique, KNN, arbres de décision, K-Means, Random Forest, SVM et réseaux de neurones.",
+    skills: [
+      'Data Preprocessing',
+      'Exploratory Data Analysis',
+      'Model Development',
+      'Scikit-learn',
+      'Supervised & Unsupervised ML',
+      'Neural Networks',
+    ],
+    credentialId: 'CV/A1/84806',
+    credentialUrl: 'https://github.com/RayanCoder681/ml-intern-projects',
+    sources: [
+      { label: 'Dépôt des 9 notebooks', url: 'https://github.com/RayanCoder681/ml-intern-projects' },
+      { label: 'Site Codveda', url: 'https://www.codveda.com' },
+    ],
+    thumbnail: '/certifications/thumbs/stage-ml-codveda.jpg',
+    document: { type: 'pdf', url: '/certifications/stage-ml-codveda.pdf' },
+    featured: true,
   },
   {
     id: 'devweb-intermediaire',
