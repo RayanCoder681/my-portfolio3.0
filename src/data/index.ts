@@ -13,10 +13,12 @@ export const personalInfo = {
   scholar: 'https://scholar.google.com',
 };
 
+export const CERTIFICATIONS_DRIVE_URL = 'https://drive.google.com/drive/folders/1kORgFqbQaflCOUhAYkX9rMkRKST3f94J';
+
 export const stats: Stat[] = [
   { label: 'Projets construits', value: '7', suffix: '+', description: 'ML, web et expériences techniques' },
   { label: 'Algorithmes from scratch', value: '3', suffix: '', description: 'Régression, KNN, logistique' },
-  { label: 'Années d'apprentissage', value: '2', suffix: '+', description: 'En IA, data et dev' },
+  { label: "Années d'apprentissage", value: '2', suffix: '+', description: 'En IA, data et dev' },
   { label: 'Technologies pratiquées', value: '12', suffix: '+', description: 'Outils, frameworks et langages' },
 ];
 
@@ -219,7 +221,7 @@ export const projects: Project[] = [
 export const skillCategories: SkillCategory[] = [
   {
     title: 'Deep Learning',
-    icon: '🧠',
+    icon: 'brain',
     skills: [
       { name: 'PyTorch', level: 10, category: 'framework' },
       { name: 'TensorFlow / Keras', level: 10, category: 'framework' },
@@ -231,7 +233,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'Data Science & ML',
-    icon: '📊',
+    icon: 'bar-chart',
     skills: [
       { name: 'Scikit-learn', level: 50, category: 'framework' },
       { name: 'XGBoost / LightGBM', level: 2, category: 'framework' },
@@ -243,7 +245,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'MLOps & Infrastructure',
-    icon: '⚙️',
+    icon: 'settings',
     skills: [
       { name: 'MLflow / DVC', level: 2, category: 'tool' },
       { name: 'Kubernetes / Docker', level: 2, category: 'tool' },
@@ -255,19 +257,19 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'Programming',
-    icon: '💻',
+    icon: 'code',
     skills: [
       { name: 'Python', level: 70, category: 'language' },
       { name: 'SQL / NoSQL', level: 15, category: 'language' },
-      { name: 'Html / Css ', level: 98, category: 'language' },
-      { name: 'javaScript', level: 40, category: 'language' },
+      { name: 'HTML / CSS', level: 98, category: 'language' },
+      { name: 'JavaScript', level: 40, category: 'language' },
       { name: 'TypeScript', level: 30, category: 'language' },
       { name: 'Bash / Linux', level: 10, category: 'language' },
     ],
   },
   {
     title: 'Cloud & Data Platforms',
-    icon: '☁️',
+    icon: 'cloud',
     skills: [
       { name: 'AWS (SageMaker, S3, EC2)', level: 2, category: 'cloud' },
       { name: 'GCP (Vertex AI, BigQuery)', level: 2, category: 'cloud' },
@@ -279,7 +281,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'NLP & Vision Specializations',
-    icon: '👁️',
+    icon: 'eye',
     skills: [
       { name: 'RAG / Vector DBs', level: 10, category: 'concept' },
       { name: 'RLHF / Alignment', level: 2, category: 'concept' },
@@ -294,33 +296,33 @@ export const skillCategories: SkillCategory[] = [
 export const experiences: Experience[] = [
   {
     id: 'exp1',
-    company: 'Personal-Work',
-    role: 'Machine and Deep Learning Student',
-    period: 'Feb 2026 — Present',
-    location: 'Yaounde, Cameroun',
-    type: 'full-time',
-    description: 'Learning and then write from scratch an artificial neuron',
+    company: 'Projets personnels',
+    role: 'Étudiant Machine Learning & Deep Learning',
+    period: 'Fév 2026 — Présent',
+    location: 'Yaoundé, Cameroun',
+    type: 'research',
+    description: "Apprentissage approfondi et implémentation from scratch d'un neurone artificiel jusqu'au perceptron multicouche.",
     achievements: [
-      'Implement and demonstrate the differents formulas for the neuron',
-      'Implement and demonstrate the differents formulas for the perceptron',
-      'Implement and demonstrate the differents formulas for the multi-layer perceptron',
+      'Implémenter et démontrer les différentes formules mathématiques du neurone artificiel',
+      'Implémenter et démontrer les mécanismes du perceptron',
+      'Implémenter et démontrer le fonctionnement du perceptron multicouche (MLP)',
     ],
-    stack: ['Python', 'Algebra Skills', 'Numpy', 'Pandas', 'Matplotlib', 'sklearn'],
+    stack: ['Python', 'Algèbre linéaire', 'NumPy', 'Pandas', 'Matplotlib', 'Scikit-learn'],
   },
   {
     id: 'exp2',
-    company: 'Personal-Work',
-    role: 'Machine Learning Student',
-    period: 'Jan 2026 Feb-2026',
-    location: 'Yaounde, Cameroun',
-    type: 'full-time',
-    description: 'Learning and then write from the scratch the main ML algorithms',
+    company: 'Projets personnels',
+    role: 'Étudiant Machine Learning',
+    period: 'Jan 2026 — Fév 2026',
+    location: 'Yaoundé, Cameroun',
+    type: 'research',
+    description: 'Apprentissage et réécriture from scratch des principaux algorithmes de Machine Learning en Python pur et NumPy.',
     achievements: [
-      'Implement and Write the code of the Linear regression using the mean-squared method',
-      'Implement and Write the code of the Logistic regression using the gradient descent method',
-      'Implement and Write the code of the Neural network using the backpropagation method',
+      'Implémenter la régression linéaire par la méthode des moindres carrés (OLS) et descente de gradient',
+      'Implémenter la régression logistique avec descente de gradient et normalisation Z-score',
+      'Implémenter la rétropropagation sur un premier réseau de neurones',
     ],
-    stack: ['Python', 'Numpy', 'Pandas', 'Matplotlib'],
+    stack: ['Python', 'NumPy', 'Pandas', 'Matplotlib'],
   },
   // {
   //   id: 'exp3',
@@ -378,13 +380,13 @@ L'une des façons les plus courantes — et les plus vicieuses — de créer une
 
 ---
 
-## L'Erreur Classique (Ce qu'il ne faut pas faire) ❌
+## L'Erreur Classique (À éviter)
 Prenons l'exemple de la standardisation (Z-score normalization), que j'ai eu l'occasion de coder de zéro dans un récent projet de Régression Logistique. La formule implique de soustraire la moyenne globale de la variable, puis de la diviser par son écart-type.
 
 Voici l'approche erronée que l'on observe souvent :
 
 \`\`\`python
-# ❌ L'ERREUR CLASSIQUE : Normaliser AVANT de séparer
+# ERREUR CLASSIQUE : Normaliser AVANT de séparer
 # La moyenne et l'écart-type sont calculés sur CHAQUE ligne, y compris les futures données de test !
 X_normalized = (X - X.mean()) / X.std()
 
@@ -396,7 +398,7 @@ X_train, X_test, y_train, y_test = train_test_split(X_normalized, y, test_size=0
 
 ---
 
-## La Bonne Pratique : Respecter la Chronologie des Données ✅
+## La Bonne Pratique : Respecter la Chronologie des Données
 La règle d'or en Data Science est stricte : **Séparer d'abord, Transformer ensuite.**
 
 Les paramètres de prétraitement (la moyenne \`mean\` et l'écart-type \`std\`) doivent être "appris" uniquement sur les données d'entraînement. Ces mêmes paramètres sont ensuite appliqués aux données d'entraînement ET aux données de test.
@@ -404,7 +406,7 @@ Les paramètres de prétraitement (la moyenne \`mean\` et l'écart-type \`std\`)
 Voici la bonne approche, tirée de l'implémentation *From Scratch* de mon algorithme :
 
 \`\`\`python
-# ✅ LA BONNE PRATIQUE : Séparer d'abord
+# BONNE PRATIQUE : Séparer d'abord
 # 1. On sépare les données D'ABORD
 X_train, X_test, y_train, y_test = train_test_split_manual(X, y, test_size=0.2)
 
@@ -446,16 +448,16 @@ La **Régression Logistique** est le pont parfait entre ces deux mondes. Malgré
 
 ## Le Cœur de l'Algorithme : La Fonction Sigmoïde
 
-En régression linéaire, la sortie est un nombre réel quelconque : \\\`ŷ = X·w + b\\\`. Mais pour la classification, on a besoin d'une **probabilité** entre 0 et 1.
+En régression linéaire, la sortie est un nombre réel quelconque : \`ŷ = X·w + b\`. Mais pour la classification, on a besoin d'une **probabilité** entre 0 et 1.
 
 C'est le rôle de la **sigmoïde** :
 
-\\\`\\\`\\\`python
+\`\`\`python
 def model(X, w, b):
     Z = X.dot(w) + b
     A = 1 / (1 + np.exp(-Z))
     return A
-\\\`\\\`\\\`
+\`\`\`
 
 Cette fonction "écrase" n'importe quelle valeur réelle dans l'intervalle [0, 1]. Si le résultat est ≥ 0.5, on prédit la classe 1, sinon la classe 0.
 
@@ -467,28 +469,28 @@ Comment savoir si notre modèle se trompe ? On ne peut pas utiliser le MSE (Mean
 
 On utilise plutôt le **Log-Loss** :
 
-\\\`\\\`\\\`python
+\`\`\`python
 def log_loss(y, A):
     m = len(y)
     epsilon = 1e-15
     A = np.clip(A, epsilon, 1 - epsilon)
     J = -1 / m * np.sum(y * np.log(A) + (1 - y) * np.log(1 - A))
     return J
-\\\`\\\`\\\`
+\`\`\`
 
 **L'intuition :**
-- Si \\\`y=1\\\` et le modèle prédit \\\`A≈1\\\` → \\\`log(1) = 0\\\` → coût faible ✅
-- Si \\\`y=1\\\` et le modèle prédit \\\`A≈0\\\` → \\\`log(0) → -∞\\\` → coût énorme ❌
+- Si \`y=1\` et le modèle prédit \`A≈1\` → \`log(1) = 0\` → coût faible (bonne prédiction)
+- Si \`y=1\` et le modèle prédit \`A≈0\` → \`log(0) → -∞\` → coût élevé (forte pénalité)
 
-Le \\\`np.clip\\\` est crucial : sans lui, \\\`log(0)\\\` produit \\\`-inf\\\` et fait exploser tout le calcul. Un piège classique !
+Le \`np.clip\` est crucial : sans lui, \`log(0)\` produit \`-inf\` et fait exploser tout le calcul. Un piège classique !
 
 ---
 
 ## La Descente de Gradient : Apprendre Pas à Pas
 
-Le modèle s'améliore en ajustant ses poids \\\`w\\\` et son biais \\\`b\\\` à chaque itération :
+Le modèle s'améliore en ajustant ses poids \`w\` et son biais \`b\` à chaque itération :
 
-\\\`\\\`\\\`python
+\`\`\`python
 def gradients(X, A, y):
     m = len(y)
     dw = 1 / m * X.T.dot(A - y)    # Direction du changement pour w
@@ -499,9 +501,9 @@ def update(w, b, dw, db, learning_rate):
     w = w - learning_rate * dw
     b = b - learning_rate * db
     return (w, b)
-\\\`\\\`\\\`
+\`\`\`
 
-**Ce que j'ai appris :** Le \\\`learning_rate\\\` est vraiment un exercice d'équilibre :
+**Ce que j'ai appris :** Le \`learning_rate\` est vraiment un exercice d'équilibre :
 - **Trop petit** (0.0001) → le modèle converge, mais il faut 100k itérations
 - **Trop grand** (10.0) → la loss oscille et ne descend jamais
 - **Le bon compromis** (0.01 à 0.1 après normalisation) → convergence en ~1000 itérations
@@ -512,28 +514,28 @@ def update(w, b, dw, db, learning_rate):
 
 L'ensemble s'orchestre dans une fonction maîtresse qui enchaîne les étapes à chaque itération :
 
-\\\`\\\`\\\`python
+\`\`\`python
 for i in range(n_iter):
     A_train = model(X_train, w, b)       # 1. Forward Pass
     loss = log_loss(y_train, A_train)     # 2. Calcul du coût
     dw, db = gradients(X_train, A_train, y_train)  # 3. Backward Pass
     w, b = update(w, b, dw, db, lr)      # 4. Mise à jour
-\\\`\\\`\\\`
+\`\`\`
 
 C'est exactement la même boucle que pour un réseau de neurones — la Régression Logistique n'est rien d'autre qu'un **neurone artificiel unique** !
 
 ---
 
-## Les Pièges Rencontrés 🐛
+## Les Pièges Rencontrés
 
 **1. La normalisation est obligatoire**
 Sans normalisation Z-Score, les features avec des valeurs très différentes (âge: 20-80, revenu: 10000-100000) déséquilibrent complètement les gradients. Le modèle converge en 50 itérations avec normalisation, vs. ne converge pas du tout sans.
 
 **2. Le reshape des labels**
-Les labels \\\`y\\\` doivent avoir le shape \\\`(m, 1)\\\` et non \\\`(m,)\\\`. Sinon, le broadcasting NumPy crée des matrices géantes silencieusement au lieu de vecteurs — et la loss affiche des valeurs absurdes sans qu'aucune erreur ne soit levée.
+Les labels \`y\` doivent avoir le shape \`(m, 1)\` et non \`(m,)\`. Sinon, le broadcasting NumPy crée des matrices géantes silencieusement au lieu de vecteurs — et la loss affiche des valeurs absurdes sans qu'aucune erreur ne soit levée.
 
 **3. Le log(0) silencieux**
-Sans le \\\`np.clip(A, epsilon, 1-epsilon)\\\`, une prédiction parfaite de 0 ou 1 provoque \\\`log(0) = -inf\\\`, qui se propage dans toute la chaîne de calcul.
+Sans le \`np.clip(A, epsilon, 1-epsilon)\`, une prédiction parfaite de 0 ou 1 provoque \`log(0) = -inf\`, qui se propage dans toute la chaîne de calcul.
 
 ---
 
@@ -605,7 +607,7 @@ Le Label Encoding consiste à assigner un entier unique à chaque catégorie. Pa
 **Quand l'utiliser ?**
 Uniquement pour les données **ordinales**, c'est-à-dire là où il existe un ordre logique ou une hiérarchie. L'algorithme pourra interpréter que \`2 > 1\`, ce qui fait sens pour une taille ou un niveau d'étude.
 
-**Le Risque : La Hiérarchie Fantôme 👻**
+**Le Risque : La Hiérarchie Fantôme**
 Si vous appliquez le Label Encoding à des données **nominales** (ex: pays de naissance : France=0, Canada=1, Japon=2), le modèle croira que le Japon est "plus grand" ou "plus important" que la France. Cela crée un biais mathématique qui n'existe pas dans la réalité.
 
 ---
@@ -616,7 +618,7 @@ Le One-Hot Encoding crée une nouvelle colonne pour chaque catégorie. Chaque co
 **Quand l'utiliser ?**
 Pour les données **nominales** sans ordre intrinsèque. Chaque catégorie est traitée sur un pied d'égalité mathématique.
 
-**Le Piège : La Multicolinéarité (Dummy Variable Trap) 🪤**
+**Le Piège : La Multicolinéarité (Dummy Variable Trap)**
 Si vous avez deux catégories (Homme/Femme), créer deux colonnes est redondant. Si \`Homme=0\`, alors \`Femme\` est forcément \`1\`. Cette dépendance linéaire peut perturber certains modèles comme la Régression Linéaire ou Logistique.
 
 *Solution :* En utilisant \`drop_first=True\` dans pandas, vous supprimez une colonne redondante.
@@ -661,84 +663,338 @@ L'encodage n'est pas qu'une simple étape technique de formatage. C'est un choix
 // et sont donc adressés par un chemin absolu depuis la racine du site.
 export const certifications: Certification[] = [
   {
-    id: 'ml-from-scratch-journey',
-    title: 'Machine Learning From Scratch — Parcours personnel',
-    issuer: 'Auto-formation · Projets GitHub',
-    issueDate: '2026-03',
+    id: 'datacamp-openai-api',
+    title: 'Working with the OpenAI API',
+    category: 'formation',
+    issuer: 'DataCamp',
+    platform: 'DataCamp',
+    duration: '3 h',
+    issueDate: '2026-12-15',
     description:
-      'Parcours pratique centré sur la compréhension profonde des algorithmes : implémentation de la régression linéaire, régression logistique et KNN en Python/NumPy, avec analyse des métriques et visualisations.',
-    skills: ['Python', 'NumPy', 'Machine Learning', 'Optimisation', 'Mathématiques'],
-    credentialUrl: 'https://github.com/RayanCoder681/ML_From_Scratch',
-    thumbnail: '/images/knn.png',
-    document: { type: 'image', url: '/images/knn_debug_errors.png' },
+      "Formation pratique sur l'utilisation de l'API OpenAI en Python : requêtes sécurisées, gestion des tokens et limites de débit, modèles multimodaux (texte, chat, images, embeddings, audio) et contrôle des sorties (rôles système/utilisateur, température).",
+    skills: ['OpenAI API', 'Python', 'Prompt Engineering', 'Tokens & Context', 'LLM Integration'],
+    credentialId: '50,396,503',
+    thumbnail: '/certifications/thumbs/work-with-openai-api.jpg',
+    document: { type: 'pdf', url: '/certifications/work-with-openai-api.pdf' },
     featured: true,
   },
   {
-    id: 'academic-foundations-cs',
-    title: 'Computer Science Engineering — Foundations in progress',
-    issuer: 'École Nationale Supérieure Polytechnique de Yaoundé',
-    issueDate: '2024-09',
+    id: 'devfest-yaounde-2026',
+    title: 'DevFest Yaoundé 2026 — Participant',
+    category: 'participation',
+    issuer: 'Google Developer Groups (GDG) Yaoundé',
+    issueDate: '2026-11-21',
     description:
-      'Formation d\'ingénieur en informatique avec bases en algorithmique, mathématiques, programmation et systèmes — socle sur lequel je construis ma spécialisation en IA et développement web.',
-    skills: ['Algorithmique', 'Mathématiques', 'Programmation', 'Ingénierie logicielle'],
-    thumbnail: '/images/photo_cv_Crop.jpg',
+      "Participation à l'édition 2026 du DevFest Yaoundé (20–21 novembre 2026), grand rendez-vous annuel de la communauté GDG au Cameroun : conférences, ateliers pratiques et échanges autour de l'IA, de Gemini, du Web, d'Android et du Cloud.",
+    skills: ['Communauté tech', 'Web', 'Cloud', 'IA / Gemini', 'Networking'],
+    credentialId: 'DFY26-0QM8-7EN4',
+    credentialUrl: 'https://gdgyaounde.com/',
+    thumbnail: '/certifications/thumbs/devfest-yaounde-2026.jpg',
+    document: { type: 'pdf', url: '/certifications/devfest-yaounde-2026.pdf' },
+    featured: true,
+  },
+  {
+    id: 'nasa-space-apps-2026',
+    title: 'NASA Space Apps Challenge 2026 — Galactic Problem Solver',
+    category: 'competition',
+    issuer: 'NASA International Space Apps Challenge',
+    issueDate: '2026-11-15',
+    description:
+      "Certificat Galactic Problem Solver décerné pour la participation au hackathon international NASA Space Apps Challenge (14–15 novembre 2026, thème : \"The Next Frontier\"), axé sur la résolution de défis terrestres et spatiaux avec des données ouvertes.",
+    skills: ['Problem Solving', 'Data Analysis', 'Innovation', 'Team Collaboration', 'Prototyping'],
+    credentialUrl: 'https://www.spaceappschallenge.org/2026/',
+    sources: [{ label: 'NASA Space Apps 2026', url: 'https://www.spaceappschallenge.org/2026/' }],
+    thumbnail: '/certifications/nasa-space-apps-2026.jpg',
+    document: { type: 'image', url: '/certifications/nasa-space-apps-2026.jpg' },
+    featured: true,
+  },
+  {
+    id: 'cits-2026',
+    title: 'Cameroon International Tech Summit 2026 — Participant',
+    category: 'participation',
+    issuer: 'Mountain Hub · GIZ · PNUD Cameroun',
+    issueDate: '2026-10-26',
+    description:
+      "Certificat de participation au Cameroon International Tech Summit 2026 (15–17 octobre 2026, Palais des Congrès de Yaoundé, thème : \"The Bold Agenda\"), plateforme nationale réunissant les acteurs de l'écosystème technologique et entrepreneurial camerounais.",
+    skills: ['Networking', 'Innovation', 'Entrepreneuriat', 'Écosystème tech', 'Communication'],
+    credentialUrl: 'https://citscm.com/',
+    sources: [
+      { label: 'Site officiel CITS', url: 'https://citscm.com/' },
+      {
+        label: 'Article PNUD Cameroun',
+        url: 'https://www.undp.org/cameroon/blog/cits-2026-turning-cameroons-digital-potential-opportunities-youth-and-development',
+      },
+    ],
+    thumbnail: '/certifications/thumbs/cits-2026.jpg',
+    document: { type: 'pdf', url: '/certifications/cits-2026.pdf' },
+  },
+  {
+    id: 'devweb-intermediaire',
+    title: 'Développement Web — Niveau Intermédiaire',
+    category: 'formation',
+    issuer: 'D-CLIC · OIF',
+    platform: 'D-CLIC Francophonie',
+    duration: '60 h',
+    issueDate: '2026-09-30',
+    description:
+      "Formation tutorée de 60 h à distance (août–septembre 2026) dans le cadre du programme D-CLIC de l'Organisation internationale de la Francophonie : HTML5 avancé, CSS3 responsive, DOM JavaScript, PHP moderne (MVC, validation, sécurité), application CRUD complète, Git/GitHub et déploiement.",
+    skills: ['HTML5', 'CSS3 Responsive', 'JavaScript DOM', 'PHP / MVC', 'CRUD', 'Git / GitHub'],
+    credentialId: 'NQHPV5Ad6w',
+    credentialUrl: 'https://dclicfrancophonie.org/',
+    thumbnail: '/certifications/thumbs/devweb-intermediaire.jpg',
+    document: { type: 'pdf', url: '/certifications/devweb-intermediaire.pdf' },
+  },
+  {
+    id: 'icsc-2026',
+    title: 'International Computer Science Competition 2026 — Qualification',
+    category: 'competition',
+    issuer: 'ICSC',
+    issueDate: '2026-07-20',
+    description:
+      "Certificat de participation au tour de qualification de l'International Computer Science Competition (ICSC) 2026, compétition internationale extrascolaire d'informatique pour lycéens et étudiants.",
+    skills: ['Algorithmique', 'Computer Science', 'Problem Solving', 'Raisonnement formel'],
+    credentialId: 'QR-2026-1038063EDF19',
+    credentialUrl: 'https://icscompetition.org/verify',
+    sources: [{ label: 'Vérifier (ICSC)', url: 'https://icscompetition.org/verify' }],
+    thumbnail: '/certifications/thumbs/icsc-2026.jpg',
+    document: { type: 'pdf', url: '/certifications/icsc-2026.pdf' },
+  },
+  {
+    id: 'dclic-devweb',
+    title: 'Développement Web — Niveau Débutant',
+    category: 'formation',
+    issuer: 'D-CLIC · OIF',
+    platform: 'D-CLIC Francophonie',
+    duration: '60 h',
+    issueDate: '2026-07-17',
+    description:
+      "Formation tutorée de 60 h à distance (mai–juillet 2026) dans le cadre du programme D-CLIC de l'OIF : historique et protocoles du web, écoconception numérique, bases solides en HTML5, mise en forme CSS3 et interactions JavaScript.",
+    skills: ['Protocoles Web', 'HTML5', 'CSS3', 'JavaScript', 'Numérique responsable'],
+    credentialId: 'HZbkCmFhjK',
+    credentialUrl: 'https://dclicfrancophonie.org/',
+    thumbnail: '/certifications/thumbs/devweb-dclic.jpg',
+    document: { type: 'pdf', url: '/certifications/devweb-dclic.pdf' },
+  },
+  {
+    id: 'anthropic-claude-code-101',
+    title: 'Claude Code 101',
+    category: 'formation',
+    issuer: 'Anthropic',
+    platform: 'Anthropic Academy',
+    issueDate: '2026-06-05',
+    description:
+      "Formation officielle Anthropic Academy sur Claude Code : boucle agentique (explorer → planifier → coder → commiter), gestion du contexte (/compact, /clear), mémoire de projet via CLAUDE.md, serveurs MCP et hooks.",
+    skills: ['Claude Code', 'AI Coding Agents', 'Agentic Workflows', 'MCP', 'Software Engineering'],
+    thumbnail: '/certifications/thumbs/anthropic-claude-code-101.jpg',
+    document: { type: 'pdf', url: '/certifications/anthropic-claude-code-101.pdf' },
+  },
+  {
+    id: 'anthropic-claude-skills',
+    title: 'Introduction to Agent Skills',
+    category: 'formation',
+    issuer: 'Anthropic',
+    platform: 'Anthropic Academy',
+    issueDate: '2026-06-05',
+    description:
+      "Formation Anthropic Academy consacrée aux Skills réutilisables (instructions, scripts et ressources Markdown) permettant de personnaliser le comportement des agents et de standardiser des workflows techniques.",
+    skills: ['Agent Skills', 'Reusable Instructions', 'Agent Customization', 'Workflow Automation'],
+    thumbnail: '/certifications/thumbs/anthropic-claude-skills.jpg',
+    document: { type: 'pdf', url: '/certifications/anthropic-claude-skills.pdf' },
+  },
+  {
+    id: 'anthropic-claude-subagents',
+    title: 'Introduction to Subagents',
+    category: 'formation',
+    issuer: 'Anthropic',
+    platform: 'Anthropic Academy',
+    issueDate: '2026-06-05',
+    description:
+      "Formation Anthropic Academy sur la délégation à des sous-agents spécialisés disposant d'une fenêtre de contexte isolée pour paralléliser les recherches, débogages et tâches complexes.",
+    skills: ['Subagents', 'Task Delegation', 'Multi-Agent Systems', 'Context Isolation'],
+    thumbnail: '/certifications/thumbs/anthropic-claude-subagents.jpg',
+    document: { type: 'pdf', url: '/certifications/anthropic-claude-subagents.pdf' },
+  },
+  {
+    id: 'yango-mobility-hackathon-2026',
+    title: 'Yaoundé Mobility Prediction Hackathon — Participant',
+    category: 'competition',
+    issuer: 'Yango Cameroun · Zindi',
+    issueDate: '2026-04-18',
+    description:
+      "Participation (équipe Team RayanVolt) au premier hackathon Yango × Zindi au Cameroun : prédiction des durées de trajets en taxi à Yaoundé à partir de données réelles de courses et de météo.",
+    skills: ['Data Science', 'Machine Learning', 'Feature Engineering', 'Python', 'Teamwork'],
+    thumbnail: '/certifications/yango-mobility-hackathon-2026.png',
+    document: { type: 'image', url: '/certifications/yango-mobility-hackathon-2026.png' },
+  },
+  {
+    id: 'coursera-intro-generative-ai',
+    title: 'Start Writing Prompts like a Pro',
+    category: 'formation',
+    issuer: 'Google',
+    platform: 'Coursera',
+    module: 'Google Prompting Essentials — Cours 1',
+    duration: '2 h',
+    issueDate: '2026-04-08',
+    description:
+      "Premier cours de la spécialisation Google Prompting Essentials sur Coursera : méthode structurée en 5 étapes (Tâche, Contexte, Références, Évaluer, Itérer), prompting multimodal et usage responsable des LLM.",
+    skills: ['Prompt Engineering', 'AI Literacy', 'Multimodal Prompts', 'Responsible AI'],
+    credentialId: '6QTMPD7UFA9T',
+    credentialUrl: 'https://coursera.org/verify/6QTMPD7UFA9T',
+    sources: [{ label: 'Vérifier (Coursera)', url: 'https://coursera.org/verify/6QTMPD7UFA9T' }],
+    thumbnail: '/certifications/thumbs/coursera-intro-generative-ai.jpg',
+    document: { type: 'pdf', url: '/certifications/coursera-intro-generative-ai.pdf' },
+  },
+  {
+    id: 'ml-training-session-aicell',
+    title: 'Session de formation Machine Learning — Participant',
+    category: 'participation',
+    issuer: 'AI Cell ENSPY · École Nationale Supérieure Polytechnique de Yaoundé',
+    issueDate: '2026-03-21',
+    description:
+      "Participation à la session de formation au Machine Learning organisée par la cellule IA de l'ENSPY (certificat signé par James Assiene, Founder Emeritus & Research Engineer chez Google DeepMind, et Balbino Tchoutzine, AI Cell Lead).",
+    skills: ['Machine Learning', 'Fondamentaux IA', 'Apprentissage collectif', 'Communauté ENSPY'],
+    thumbnail: '/certifications/thumbs/ml-training-session.jpg',
+    document: { type: 'pdf', url: '/certifications/ml-training-session.pdf' },
+  },
+  {
+    id: 'udemy-numpy',
+    title: 'NumPy, SciPy, Matplotlib & Pandas A-Z: Machine Learning',
+    category: 'formation',
+    issuer: 'Sara Academy',
+    platform: 'Udemy',
+    duration: '6,5 h',
+    issueDate: '2026-02-18',
+    description:
+      "Formation pratique sur l'écosystème scientifique Python indispensable au Machine Learning : calcul vectoriel avec NumPy, analyse avec Pandas, calcul scientifique avec SciPy et visualisation avec Matplotlib.",
+    skills: ['NumPy', 'SciPy', 'Pandas', 'Matplotlib', 'Python'],
+    credentialId: 'UC-7ef6ac4f-a532-4602-aa03-464e96d68b6f',
+    credentialUrl: 'https://ude.my/UC-7ef6ac4f-a532-4602-aa03-464e96d68b6f',
+    thumbnail: '/certifications/udemy-numpy.jpg',
+    document: { type: 'image', url: '/certifications/udemy-numpy.jpg' },
+  },
+  {
+    id: 'udemy-gen-ai',
+    title: 'Google Cloud GenAI Leader Certification: Complete Training',
+    category: 'formation',
+    issuer: 'Luxmi Narayan',
+    platform: 'Udemy',
+    duration: '1,5 h',
+    issueDate: '2026-01-19',
+    description:
+      "Formation préparatoire autour des fondamentaux de l'IA générative sur Google Cloud : concepts clés des modèles génératifs, cas d'usage métier et gouvernance responsable.",
+    skills: ['Generative AI', 'Google Cloud', 'AI Strategy', 'Applied AI'],
+    credentialId: 'UC-6db9f1ca-bba8-4f03-b9d2-64acd9e204f4',
+    credentialUrl: 'https://ude.my/UC-6db9f1ca-bba8-4f03-b9d2-64acd9e204f4',
+    thumbnail: '/certifications/udemy-gen-ai.jpg',
+    document: { type: 'image', url: '/certifications/udemy-gen-ai.jpg' },
   },
 ];
 
 export const communityActivities: CommunityActivity[] = [
   {
-    id: 'tech-meetups-yaounde',
-    title: 'Meetups & événements tech locaux',
-    organization: 'Communauté tech — Yaoundé',
-    role: 'Participant actif',
+    id: 'devfest-yaounde-2026',
+    title: 'DevFest Yaoundé 2026',
+    organization: 'Google Developer Groups (GDG) Yaoundé',
+    role: 'Participant',
     type: 'event',
-    period: '2025 — Présent',
+    period: '20–21 Novembre 2026',
+    certificateDate: '21 Novembre 2026',
     location: 'Yaoundé, Cameroun',
     description:
-      'Participation à des rencontres tech pour échanger autour de l\'IA, du développement logiciel et des parcours étudiants. Ces moments nourrissent ma curiosité et élargissent ma vision du terrain.',
+      "Participation au DevFest Yaoundé, plus grand événement annuel de la communauté GDG dans la capitale camerounaise : conférences techniques, ateliers pratiques et échanges autour de l'IA, de Gemini, du web, d'Android et du cloud.",
     highlights: [
-      'Veille sur les tendances IA, data et web',
-      'Échanges avec des étudiants et professionnels du secteur',
-      'Identification de sujets à approfondir dans mes projets personnels',
+      'Conférences et ateliers autour de Gemini, du web et du cloud',
+      'Rencontres avec la communauté développeur de Yaoundé',
+      'Certificat de participation officiel (ID : DFY26-0QM8-7EN4)',
     ],
-    image: '/images/community/conference.svg',
-    gallery: ['/images/community/conference.svg', '/images/community/volunteering.svg'],
+    image: '/certifications/thumbs/devfest-yaounde-2026.jpg',
+    gallery: ['/certifications/thumbs/devfest-yaounde-2026.jpg', '/images/community/conference.svg'],
+    link: 'https://gdgyaounde.com/',
     featured: true,
   },
   {
-    id: 'ml-study-challenges',
-    title: 'Challenges & pratique ML en autonomie',
-    organization: 'Parcours personnel / communauté en ligne',
-    role: 'Apprenant & builder',
-    type: 'competition',
-    period: '2026',
-    location: 'En ligne / Yaoundé',
+    id: 'nasa-space-apps-2026',
+    title: 'NASA Space Apps Challenge 2026',
+    organization: 'NASA',
+    role: 'Galactic Problem Solver',
+    type: 'hackathon',
+    period: '14–15 Novembre 2026',
+    location: 'Yaoundé / En ligne',
     description:
-      'Participation à des défis d\'apprentissage et mini-compétitions personnelles : implémenter des algorithmes from scratch, comparer les approches, documenter les résultats et partager les leçons.',
+      "Participation au hackathon international NASA Space Apps Challenge (thème : \"The Next Frontier\"). Un défi collaboratif visant à concevoir des solutions aux enjeux terrestres et spatiaux à partir des données ouvertes de la NASA.",
     highlights: [
-      'Implémentation de modèles ML sans bibliothèques haut niveau',
-      'Rédaction d\'articles techniques pour vulgariser les concepts',
-      'Publication du code et des expériences sur GitHub',
+      'Résolution de défis scientifiques et technologiques en équipe',
+      'Exploitation de données ouvertes et prototypage rapide',
+      'Certificat officiel Galactic Problem Solver',
     ],
-    image: '/images/community/competition.svg',
-    gallery: ['/images/community/competition.svg', '/images/community/hackathon.svg'],
-    link: 'https://github.com/RayanCoder681/ML_From_Scratch',
+    image: '/certifications/nasa-space-apps-2026.jpg',
+    gallery: ['/certifications/nasa-space-apps-2026.jpg', '/images/community/hackathon.svg'],
+    link: 'https://www.spaceappschallenge.org/2026/',
+    sources: [{ label: 'NASA Space Apps 2026', url: 'https://www.spaceappschallenge.org/2026/' }],
+    featured: true,
   },
   {
-    id: 'knowledge-sharing',
-    title: 'Partage de connaissances & mentorat entre pairs',
-    organization: 'Réseau étudiant',
-    role: 'Contributeur',
-    type: 'volunteering',
-    period: '2024 — Présent',
+    id: 'cits-2026',
+    title: 'Cameroon International Tech Summit (CITS) 2026',
+    organization: 'Mountain Hub · GIZ · PNUD Cameroun',
+    role: 'Participant',
+    type: 'event',
+    period: '15–17 Octobre 2026',
+    certificateDate: '26 Octobre 2026',
+    location: 'Palais des Congrès, Yaoundé, Cameroun',
+    description:
+      "Participation au Cameroon International Tech Summit (thème : \"The Bold Agenda\"), une plateforme nationale réunissant les acteurs de l'écosystème technologique et entrepreneurial autour de l'innovation et du développement numérique du Cameroun.",
+    highlights: [
+      'Rencontres avec des professionnels et innovateurs tech',
+      'Découverte de projets innovants et du National Innovation Bootcamp',
+      "Échanges avec des équipes d'innovation venues des 10 régions du Cameroun",
+    ],
+    image: '/certifications/thumbs/cits-2026.jpg',
+    gallery: ['/certifications/thumbs/cits-2026.jpg', '/images/community/conference.svg'],
+    link: 'https://citscm.com/',
+    sources: [
+      { label: 'Site officiel CITS', url: 'https://citscm.com/' },
+      {
+        label: 'Article PNUD Cameroun',
+        url: 'https://www.undp.org/cameroon/blog/cits-2026-turning-cameroons-digital-potential-opportunities-youth-and-development',
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: 'yango-mobility-hackathon-2026',
+    title: 'Yaoundé Mobility Prediction Hackathon',
+    organization: 'Yango Cameroun · Zindi',
+    role: 'Participant · Team RayanVolt',
+    type: 'competition',
+    period: '18 Avril 2026',
     location: 'Yaoundé, Cameroun',
     description:
-      'Aide entre pairs sur les bases de la programmation, les mathématiques pour l\'IA et la structuration de projets. Expliquer un concept est pour moi le meilleur moyen de le maîtriser.',
+      "Premier hackathon Yango × Zindi organisé au Cameroun, réunissant plus de 300 passionnés de data science pour prédire les durées de trajets en taxi à Yaoundé à partir de données de courses et de météo.",
     highlights: [
-      'Explication de concepts Python, ML et logique algorithmique',
-      'Relecture et conseils sur des projets étudiants',
-      'Promotion d\'une approche "comprendre avant d\'utiliser"',
+      'Modélisation ML appliquée à la mobilité urbaine locale',
+      'Manipulation de données réelles de trajets et de météo',
+      'Immersion en conditions de compétition sur Zindi',
     ],
-    image: '/images/community/volunteering.svg',
+    image: '/certifications/yango-mobility-hackathon-2026.png',
+    gallery: ['/certifications/yango-mobility-hackathon-2026.png', '/images/community/competition.svg'],
+  },
+  {
+    id: 'ai-cell-ml-training',
+    title: 'Session de formation Machine Learning — AI Cell ENSPY',
+    organization: 'AI Cell ENSPY',
+    role: 'Participant',
+    type: 'volunteering',
+    period: '21 Mars 2026',
+    location: 'ENSPY, Yaoundé, Cameroun',
+    description:
+      "Participation à la session de formation au Machine Learning organisée par la cellule IA de l'École Nationale Supérieure Polytechnique de Yaoundé, dans une dynamique d'apprentissage collectif entre étudiants passionnés d'IA.",
+    highlights: [
+      'Consolidation des fondamentaux du Machine Learning',
+      'Échanges techniques au sein de la cellule IA de l’ENSPY',
+      'Attestation signée par James Assiene (Google DeepMind) et Balbino Tchoutzine',
+    ],
+    image: '/certifications/thumbs/ml-training-session.jpg',
+    gallery: ['/certifications/thumbs/ml-training-session.jpg', '/images/community/volunteering.svg'],
   },
 ];
