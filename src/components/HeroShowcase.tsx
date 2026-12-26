@@ -135,12 +135,12 @@ const HeroShowcase = () => {
     figureRef.current = activeFigure;
   }, [activeFigure]);
 
-  // Cycle through the 5 AI/ML figures every 3 seconds
+  // Cycle through the 5 AI/ML figures every 6 seconds so each plot can be appreciated
   useEffect(() => {
     if (isWeb || !autoPlay) return;
     const interval = setInterval(() => {
       setActiveFigure((prev) => (prev + 1) % aiFigures.length);
-    }, 3000);
+    }, 6000);
     return () => clearInterval(interval);
   }, [isWeb, autoPlay]);
 
@@ -856,7 +856,7 @@ const HeroShowcase = () => {
           </div>
           <span className="inline-flex items-center gap-1 font-mono text-[10px] text-neutral-500">
             <Sparkles className="w-3 h-3 text-accent" />
-            {autoPlay ? 'Auto · 3s' : 'Pause'}
+            {autoPlay ? 'Auto · 6s' : 'Pause'}
           </span>
         </div>
       )}
