@@ -23,12 +23,12 @@ export default function N8nChatWidget() {
         showWelcomeScreen: false,
         defaultLanguage: 'en',
         initialMessages: [
-          'Salut 👋',
-          "Je suis l'assistant IA du portfolio de Rayan. Pose-moi une question sur son parcours, ses projets ou ses compétences !",
+          'Salut !',
+          "Je suis l'assistant IA du portfolio de Rayan. Pose-moi une question sur son parcours, ses projets ou ses compétences.",
         ],
         i18n: {
           en: {
-            title: 'Assistant de Rayan 🤖',
+            title: 'Assistant de Rayan',
             subtitle: 'Posez vos questions sur mon parcours et mes projets.',
             footer: '',
             getStarted: 'Nouvelle conversation',

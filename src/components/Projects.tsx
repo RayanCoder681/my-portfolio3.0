@@ -1,33 +1,36 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Github, ExternalLink, FileText, ArrowRight, TrendingUp, Cpu, Database, Eye, Brain, Zap, X, Globe, Code2 } from 'lucide-react';
+import {
+  Github, ExternalLink, FileText, ArrowRight, TrendingUp, Cpu, Database, Eye, Brain, Zap, X, Globe, Code2,
+} from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { usePortfolioData } from '../hooks/usePortfolioData';
+import { useTrack } from '../context/TrackContext';
+import { useModal } from '../hooks/useModal';
 import type { Project } from '../types';
 import { fadeInUp, staggerContainer, itemVariants } from '../utils/animations';
 
-const categoryConfig: Record<string, { label: string; color: string; icon: React.ElementType }> = {
-  'deep-learning': { label: 'Deep Learning', color: 'text-neural-300 border-neural-300/40 bg-neural-300/10', icon: Brain },
-  'nlp': { label: 'NLP', color: 'text-violet-300 border-violet-400/40 bg-violet-400/10', icon: Zap },
-  'computer-vision': { label: 'Computer Vision', color: 'text-blue-300 border-blue-400/40 bg-blue-400/10', icon: Eye },
-  'mlops': { label: 'MLOps', color: 'text-orange-300 border-orange-400/40 bg-orange-400/10', icon: Cpu },
-  'data-science': { label: 'Data Science', color: 'text-green-300 border-green-400/40 bg-green-400/10', icon: Database },
-  'reinforcement-learning': { label: 'Reinforcement Learning', color: 'text-plasma-400 border-plasma-400/40 bg-plasma-500/10', icon: TrendingUp },
-  'machine-learning': { label: 'Machine Learning', color: 'text-cyan-300 border-cyan-400/40 bg-cyan-400/10', icon: Brain },
-  'web-development': { label: 'Web Development', color: 'text-blue-400 border-blue-400/40 bg-blue-500/10', icon: Globe },
+const categoryConfig: Record<string, { label: string; icon: React.ElementType }> = {
+  'deep-learning': { label: 'Deep Learning', icon: Brain },
+  nlp: { label: 'NLP', icon: Zap },
+  'computer-vision': { label: 'Computer Vision', icon: Eye },
+  mlops: { label: 'MLOps', icon: Cpu },
+  'data-science': { label: 'Data Science', icon: Database },
+  'reinforcement-learning': { label: 'Reinforcement Learning', icon: TrendingUp },
+  'machine-learning': { label: 'Machine Learning', icon: Brain },
+  'web-development': { label: 'Développement Web', icon: Globe },
 };
 
-const allCategories = ['all', ...Object.keys(categoryConfig)];
+const fallbackDots = Array.from({ length: 18 }, (_, i) => ({
+  cx: ((i * 73) % 340) + 30,
+  cy: ((i * 119) % 300) + 50,
+  r: (i % 3) + 2,
+}));
 
-interface ProjectCardProps {
-  project: Project;
-  index: number;
-}
-
-const ProjectCard = ({ project, index }: ProjectCardProps) => {
+const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const [hovered, setHovered] = useState(false);
-  const config = categoryConfig[project.category] || { label: project.category, color: 'text-void-100 border-void-400/40 bg-void-500/10', icon: Code2 };
+  const config = categoryConfig[project.category] || { label: project.category, icon: Code2 };
   const CategoryIcon = config.icon;
   const navigate = useNavigate();
 
@@ -37,23 +40,31 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={() => navigate(`/project/${project.id}`)}
-      className={`neural-card rounded-xl overflow-hidden flex flex-col group cursor-pointer ${project.featured ? 'col-span-1 lg:col-span-1' : ''
-        }`}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          navigate(`/project/${project.id}`);
+        }
+      }}
+      className="glass-surface rounded-3xl overflow-hidden flex flex-col group cursor-pointer text-left"
     >
-      {/* Card header with visual */}
-      <div className="relative h-40 overflow-hidden bg-gradient-to-br from-void-600 to-void-700">
-        {/* Abstract visualization pattern or project image */}
+      {/* Visual header */}
+      <div className="relative h-44 overflow-hidden bg-gradient-to-br from-white/70 to-neutral-200/60 border-b border-neutral-900/[0.06]">
         {project.image && (project.image.startsWith('/') || project.image.startsWith('http')) ? (
           <img
             src={project.image}
             alt={project.title}
             loading="lazy"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/placeholder-project.svg'; }}
-            className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/images/placeholder-project.svg';
+            }}
+            className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500"
           />
         ) : (
           <svg
-            className="absolute inset-0 w-full h-full opacity-20"
+            className="absolute inset-0 w-full h-full opacity-25"
             viewBox="0 0 400 160"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -64,50 +75,36 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 cy={40 + (i % 3) * 40}
                 r={3 + i * 2}
                 fill="none"
-                stroke="#00EFFF"
-                strokeWidth="0.5"
-                animate={hovered ? {
-                  r: [3 + i * 2, 5 + i * 2, 3 + i * 2],
-                  opacity: [0.3, 1, 0.3],
-                } : {}}
-                transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.1 }}
-              />
-            ))}
-            {Array.from({ length: 6 }, (_, i) => (
-              <motion.line
-                key={`l${i}`}
-                x1={50 + i * 60}
-                y1={40 + (i % 3) * 40}
-                x2={110 + i * 60}
-                y2={80 - (i % 3) * 20}
-                stroke="#00EFFF"
-                strokeWidth="0.5"
-                opacity={0.3}
-                animate={hovered ? { opacity: [0.3, 0.7, 0.3] } : {}}
-                transition={{ duration: 2, repeat: Infinity, delay: i * 0.15 }}
+                stroke="#334155"
+                strokeWidth="0.6"
+                animate={hovered ? { opacity: [0.3, 0.9, 0.3] } : {}}
+                transition={{ duration: 1.6, repeat: Infinity, delay: i * 0.1 }}
               />
             ))}
           </svg>
         )}
 
+        <div className="absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-white/25" />
+
         {/* Category badge */}
         <div className="absolute top-3 left-3">
-          <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-mono border ${config.color}`}>
+          <span className="glass-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono text-neutral-800">
             <CategoryIcon className="w-3 h-3" />
             {config.label}
           </span>
         </div>
 
         {/* Year */}
-        <div className="absolute top-3 right-3 font-mono text-xs text-void-200">
+        <div className="absolute top-3 right-3 glass-pill px-2.5 py-0.5 rounded-full font-mono text-[11px] text-neutral-700">
           {project.year}
         </div>
 
         {/* Featured badge */}
         {project.featured && (
           <div className="absolute bottom-3 right-3">
-            <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-plasma-500/20 text-plasma-400 border border-plasma-500/30">
-              Featured
+            <span className="badge-featured inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-current" />
+              À la une
             </span>
           </div>
         )}
@@ -115,45 +112,50 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
       {/* Content */}
       <div className="flex flex-col flex-1 p-6">
-        <h3 className="font-display text-xl font-semibold text-white mb-1 group-hover:text-neural-300 transition-colors">
+        <h3 className="font-display text-xl font-semibold text-neutral-900 mb-1">
           {project.title}
         </h3>
-        <p className="font-mono text-xs text-plasma-400 mb-3">{project.subtitle}</p>
-        <p className="text-void-100 text-sm leading-relaxed flex-1">{project.description}</p>
+        <p className="font-mono text-xs text-neutral-500 mb-3">{project.subtitle}</p>
+        <p className="text-neutral-600 text-sm leading-relaxed flex-1">{project.description}</p>
 
-        {/* Metrics */}
-        <div className="grid grid-cols-3 gap-2 my-4 py-4 border-y border-void-400/20">
-          {project.metrics.map((metric) => (
-            <div key={metric.label} className="text-center">
-              <div className="font-display font-bold text-neural-300 text-sm">{metric.value}</div>
-              <div className="font-mono text-xs text-void-300 mt-0.5 leading-tight">{metric.label}</div>
-            </div>
-          ))}
-        </div>
+        {/* Metrics (only if present) */}
+        {project.metrics.length > 0 && (
+          <div className="grid grid-cols-3 gap-2 my-4 py-3.5 border-y border-neutral-900/[0.08]">
+            {project.metrics.map((metric) => (
+              <div key={metric.label} className="text-center">
+                <div className="font-display font-bold text-neutral-900 text-sm">{metric.value}</div>
+                <div className="font-mono text-[10px] text-neutral-500 mt-0.5 leading-tight">{metric.label}</div>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Tech stack */}
-        <div className="flex flex-wrap gap-1.5 mb-4">
+        <div className={`flex flex-wrap gap-1.5 mb-4 ${project.metrics.length === 0 ? 'mt-5' : ''}`}>
           {project.technologies.slice(0, 5).map((tech) => (
-            <span key={tech} className="px-2 py-0.5 rounded font-mono text-xs bg-void-500/50 text-void-100">
+            <span
+              key={tech}
+              className="px-2.5 py-0.5 rounded-full font-mono text-[11px] bg-white/75 text-neutral-700 border border-neutral-900/[0.08]"
+            >
               {tech}
             </span>
           ))}
           {project.technologies.length > 5 && (
-            <span className="px-2 py-0.5 rounded font-mono text-xs text-void-300">
+            <span className="px-2 py-0.5 rounded-full font-mono text-[11px] text-neutral-500">
               +{project.technologies.length - 5}
             </span>
           )}
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4 pt-3 border-t border-neutral-900/[0.06]">
           {project.github && (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="flex items-center gap-1.5 text-void-200 hover:text-neural-300 transition-colors font-mono text-xs"
+              className="flex items-center gap-1.5 text-neutral-600 hover:text-neutral-900 transition-colors font-mono text-xs"
             >
               <Github className="w-3.5 h-3.5" /> Code
             </a>
@@ -164,9 +166,9 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="flex items-center gap-1.5 text-void-200 hover:text-neural-300 transition-colors font-mono text-xs"
+              className="flex items-center gap-1.5 text-neutral-600 hover:text-neutral-900 transition-colors font-mono text-xs"
             >
-              <ExternalLink className="w-3.5 h-3.5" /> Demo
+              <ExternalLink className="w-3.5 h-3.5" /> Démo
             </a>
           )}
           {project.paper && (
@@ -175,9 +177,9 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="flex items-center gap-1.5 text-void-200 hover:text-plasma-400 transition-colors font-mono text-xs"
+              className="flex items-center gap-1.5 text-neutral-600 hover:text-neutral-900 transition-colors font-mono text-xs"
             >
-              <FileText className="w-3.5 h-3.5" /> Paper
+              <FileText className="w-3.5 h-3.5" /> Article
             </a>
           )}
         </div>
@@ -187,7 +189,8 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
 };
 
 const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => void }) => {
-  const config = categoryConfig[project.category] || { label: project.category, color: 'text-void-100 border-void-400/40 bg-void-500/10', icon: Code2 };
+  useModal(true, onClose);
+  const config = categoryConfig[project.category] || { label: project.category, icon: Code2 };
   const CategoryIcon = config.icon;
 
   return (
@@ -195,110 +198,127 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={project.title}
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6"
     >
       <div
-        className="absolute inset-0 bg-void-950/80 backdrop-blur-md"
+        className="absolute inset-0 bg-neutral-900/35 backdrop-blur-md"
         onClick={onClose}
       />
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+        initial={{ opacity: 0, scale: 0.96, y: 18 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto neural-card rounded-2xl bg-void-800 shadow-2xl"
+        exit={{ opacity: 0, scale: 0.96, y: 18 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-modal rounded-[2rem]"
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full bg-void-700/50 text-void-100 hover:bg-void-600 hover:text-white transition-colors z-10"
+          aria-label="Fermer la fenêtre"
+          className="absolute top-4 right-4 w-9 h-9 rounded-full glass-pill flex items-center justify-center text-neutral-700 hover:text-neutral-900 transition-colors z-10"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        <div className="grid md:grid-cols-2 h-full">
+        <div className="grid md:grid-cols-2">
           {/* Visual Header */}
-          <div className="relative h-64 md:h-full bg-gradient-to-br from-void-700 to-void-900 overflow-hidden min-h-[300px]">
+          <div className="relative h-64 md:h-auto min-h-[280px] bg-gradient-to-br from-white/80 to-neutral-200/70 overflow-hidden border-b md:border-b-0 md:border-r border-neutral-900/[0.08]">
             {project.image && (project.image.startsWith('/') || project.image.startsWith('http')) ? (
               <img
                 src={project.image}
                 alt={project.title}
                 loading="lazy"
-                onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/placeholder-project.svg'; }}
-                className="absolute inset-0 w-full h-full object-cover opacity-60"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/images/placeholder-project.svg';
+                }}
+                className="absolute inset-0 w-full h-full object-cover opacity-85"
               />
             ) : (
-              <svg className="absolute inset-0 w-full h-full opacity-30" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                {Array.from({ length: 40 }).map((_, i) => (
-                  <motion.circle
+              <svg className="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                {fallbackDots.map((dot, i) => (
+                  <circle
                     key={i}
-                    cx={Math.random() * 400}
-                    cy={Math.random() * 400}
-                    r={Math.random() * 3 + 1}
-                    fill={i % 2 === 0 ? '#00EFFF' : '#7C3AED'}
-                    animate={{
-                      opacity: [0.1, 0.5, 0.1],
-                      scale: [1, 1.5, 1],
-                    }}
-                    transition={{
-                      duration: Math.random() * 3 + 2,
-                      repeat: Infinity,
-                    }}
+                    cx={dot.cx}
+                    cy={dot.cy}
+                    r={dot.r}
+                    fill={i % 2 === 0 ? '#111827' : '#64748B'}
                   />
                 ))}
               </svg>
             )}
-            <div className="absolute inset-0 flex items-center justify-center p-12">
-              <div className="text-center">
-                <CategoryIcon className="w-20 h-20 text-neural-300 mx-auto mb-6 opacity-50" />
-                <span className={`px-3 py-1 rounded-full text-xs font-mono border ${config.color}`}>
-                  {config.label}
-                </span>
-              </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/20 to-transparent" />
+            <div className="absolute inset-0 flex items-end p-7">
+              <span className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono text-neutral-900">
+                <CategoryIcon className="w-3.5 h-3.5" />
+                {config.label}
+              </span>
             </div>
           </div>
 
           {/* Details */}
-          <div className="p-8 md:p-12 overflow-y-auto">
-            <div className="font-mono text-xs text-plasma-400 mb-2">{project.year} · {project.subtitle}</div>
-            <h2 className="font-display text-3xl font-bold text-white mb-6 underline decoration-neural-300/30 underline-offset-8">
+          <div className="p-7 md:p-10">
+            <div className="font-mono text-xs text-neutral-500 mb-2">
+              {project.year} · {project.subtitle}
+            </div>
+            <h2 className="font-display text-3xl font-bold text-neutral-900 mb-5 tracking-tight">
               {project.title}
             </h2>
 
-            <p className="text-void-100 leading-relaxed mb-8 whitespace-pre-line">
+            <p className="text-neutral-700 leading-relaxed mb-7 whitespace-pre-line text-sm sm:text-base">
               {project.longDescription || project.description}
             </p>
 
-            <div className="grid grid-cols-3 gap-4 mb-8">
-              {project.metrics.map(m => (
-                <div key={m.label} className="p-3 bg-void-700/30 rounded-lg border border-void-400/10">
-                  <div className="font-display font-bold text-lg text-neural-300">{m.value}</div>
-                  <div className="font-mono text-[10px] text-void-300 uppercase tracking-tighter">{m.label}</div>
-                </div>
-              ))}
-            </div>
+            {project.metrics.length > 0 && (
+              <div className="grid grid-cols-3 gap-3 mb-7">
+                {project.metrics.map((m) => (
+                  <div key={m.label} className="p-3 bg-white/70 rounded-2xl border border-neutral-900/[0.08] text-center">
+                    <div className="font-display font-bold text-base text-neutral-900">{m.value}</div>
+                    <div className="font-mono text-[10px] text-neutral-500 uppercase tracking-tight mt-0.5">{m.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
 
-            <div className="mb-8">
-              <h4 className="font-mono text-xs text-void-400 uppercase tracking-widest mb-3">Technologies</h4>
+            <div className="mb-7">
+              <h4 className="font-mono text-[10px] text-neutral-500 uppercase tracking-[0.2em] mb-3">
+                Technologies
+              </h4>
               <div className="flex flex-wrap gap-2">
-                {project.technologies.map(t => (
-                  <span key={t} className="px-3 py-1 rounded-md text-xs font-mono bg-void-700 text-void-100 border border-void-400/20">
+                {project.technologies.map((t) => (
+                  <span
+                    key={t}
+                    className="px-3 py-1 rounded-full text-xs font-mono bg-white/80 text-neutral-800 border border-neutral-900/10"
+                  >
                     {t}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="flex items-center gap-6 pt-6 border-t border-void-400/10">
+            <div className="flex flex-wrap items-center gap-4 pt-5 border-t border-neutral-900/[0.08]">
               {project.github && (
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-void-100 hover:text-neural-300 transition-colors font-mono text-sm group">
-                  <Github className="w-5 h-5" />
-                  <span className="border-b border-transparent group-hover:border-neural-300">Repository</span>
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-neural px-5 py-2.5 rounded-full inline-flex items-center gap-2 text-xs"
+                >
+                  <Github className="w-4 h-4" />
+                  Dépôt GitHub
                 </a>
               )}
               {project.demo && (
-                <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-void-100 hover:text-neural-300 transition-colors font-mono text-sm group">
-                  <ExternalLink className="w-5 h-5" />
-                  <span className="border-b border-transparent group-hover:border-neural-300">Live Demo</span>
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-glass px-5 py-2.5 rounded-full inline-flex items-center gap-2 text-xs"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Démo en ligne
                 </a>
               )}
             </div>
@@ -315,68 +335,75 @@ const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
   const { projects } = usePortfolioData();
+  const { track } = useTrack();
 
-  const selectedProject = id ? projects.find(p => p.id === id) : null;
+  useEffect(() => {
+    setActiveFilter('all');
+  }, [track]);
+
+  const availableCategories = ['all', ...Array.from(new Set(projects.map((p) => p.category)))];
+  const selectedProject = id ? projects.find((p) => p.id === id) : null;
 
   const filtered = activeFilter === 'all'
     ? projects
     : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="projects" className="py-32 relative" ref={ref}>
-      <div className="absolute right-0 top-1/2 w-80 h-80 -translate-y-1/2 rounded-full bg-plasma-500/5 blur-3xl pointer-events-none" />
-
+    <section id="projects" className="py-28 relative" ref={ref}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section header */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="flex items-center gap-4 mb-8"
+          className="flex flex-wrap items-center gap-4 mb-8"
         >
           <motion.span variants={fadeInUp} className="section-tag">Chapitre 03</motion.span>
-          <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-white">
+          <motion.h2 variants={fadeInUp} className="font-display text-4xl font-bold text-neutral-900">
             Projets
           </motion.h2>
           <motion.div
             variants={fadeInUp}
-            className="flex-1 h-px bg-gradient-to-r from-neural-300/30 to-transparent"
+            className="flex-1 h-px min-w-[60px] bg-gradient-to-r from-neutral-900/20 to-transparent"
           />
         </motion.div>
 
-        {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap gap-2 mb-12"
-        >
-          {allCategories.map((cat) => (
-            <button
-              key={cat}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveFilter(cat);
-              }}
-              className={`px-4 py-1.5 rounded-full font-mono text-xs border transition-all ${activeFilter === cat
-                ? 'bg-neural-300/15 border-neural-300/50 text-neural-300'
-                : 'border-void-300/20 text-void-200 hover:border-void-300/40 hover:text-void-100'
-                }`}
-            >
-              {cat === 'all' ? 'Tous les projets' : categoryConfig[cat]?.label || cat}
-              {cat !== 'all' && (
-                <span className="ml-1.5 text-void-300">
-                  ({projects.filter((p) => p.category === cat).length})
-                </span>
-              )}
-            </button>
-          ))}
-        </motion.div>
+        {/* Dynamic filters (only categories that have projects) */}
+        {availableCategories.length > 2 && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.15 }}
+            className="flex flex-wrap gap-2 mb-12"
+          >
+            {availableCategories.map((cat) => {
+              const active = activeFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveFilter(cat)}
+                  className={`px-4 py-1.5 rounded-full font-mono text-xs border transition-all ${
+                    active
+                      ? 'bg-neutral-900 border-neutral-900 text-white shadow-sm'
+                      : 'glass-pill border-neutral-900/[0.08] text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  {cat === 'all' ? 'Tous les projets' : categoryConfig[cat]?.label || cat}
+                  {cat !== 'all' && (
+                    <span className={`ml-1.5 ${active ? 'text-white/70' : 'text-neutral-400'}`}>
+                      ({projects.filter((p) => p.category === cat).length})
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </motion.div>
+        )}
 
         {/* Project grid */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeFilter}
+            key={`${track}-${activeFilter}`}
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
@@ -393,14 +420,14 @@ const Projects = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.4 }}
           className="mt-12 text-center"
         >
           <a
             href="https://github.com/RayanCoder681"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 btn-neural px-6 py-3 rounded group"
+            className="inline-flex items-center gap-2 btn-glass px-6 py-3 rounded-full group"
           >
             <Github className="w-4 h-4" />
             <span>Voir tous mes projets sur GitHub</span>
